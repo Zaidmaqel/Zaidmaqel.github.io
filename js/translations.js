@@ -9,6 +9,12 @@ window.PORTFOLIO_I18N = {
       description:
         "Portfolio of Zaid Hasan Muaiql, Full-Stack & Backend Software Engineer specializing in ASP.NET Core 8, C#, Entity Framework Core, SQL Server, and Python NLP/Automation."
     },
+    preloader: {
+      tagline: "INITIALIZING .NET ARCHITECTURE"
+    },
+    cursor: {
+      view: "VIEW"
+    },
     nav: {
       skip: "Skip to main content",
       about: "01. About",
@@ -16,6 +22,7 @@ window.PORTFOLIO_I18N = {
       skills: "03. Skills",
       projects: "04. Projects",
       contact: "05. Contact",
+      cmdkAria: "Open Command Palette (Ctrl+K)",
       quickScan: "Quick-Scan",
       quickScanAria: "Toggle 15-Second Recruiter Quick-Scan Mode",
       langBtn: "عربي",
@@ -45,6 +52,13 @@ window.PORTFOLIO_I18N = {
         "I build Python NLP & real-time automation engines."
       ],
       bio: "Results-driven Full-Stack & Backend Software Engineer with a B.Sc. in Computer Information Systems, specializing in architecting robust enterprise web applications and APIs using C#, ASP.NET Core 8, and Entity Framework Core, paired with secondary expertise in Python NLP and automation pipelines.",
+      availabilityBadge: "Available Now",
+      ammanLabel: "Amman Local Time",
+      responseSla: "Jordan & Gulf Remote / Onsite",
+      portraitAlt: "Portrait of Zaid Hasan Muaiql, Full-Stack .NET & Backend Software Engineer",
+      portraitBadgeRole: "Full-Stack .NET Engineer",
+      portraitBadgeCity: "Amman, Jordan",
+      portraitBadgeCert: "90-Hr ASP.NET Core 8 Program",
       ctaProjects: "Explore Projects",
       ctaViewCv: "View CV",
       ctaDownloadCv: "Download PDF",
@@ -53,6 +67,9 @@ window.PORTFOLIO_I18N = {
       socialEmailAria: "Send Email",
       socialWhatsappAria: "Chat on WhatsApp",
       scrollHint: "Scroll to inspect architecture"
+    },
+    marquee: {
+      label: "Core Engineering Stack"
     },
     about: {
       kicker: "01 // SYSTEM PROFILE",
@@ -67,7 +84,10 @@ window.PORTFOLIO_I18N = {
       stat2Label: "Data Layer",
       stat2Val: "EF Core & SQL Server",
       stat3Label: "Automation & AI",
-      stat3Val: "Python NLP / RPA"
+      stat3Val: "Python NLP / RPA",
+      kpiProjectsLabel: "Shipped Systems",
+      kpiTrainingLabel: "ASP.NET 8 Training Hrs",
+      kpiGpaLabel: "B.Sc. CIS GPA"
     },
     terminal: {
       host: "zaid@dotnet-engine:~",
@@ -167,6 +187,8 @@ window.PORTFOLIO_I18N = {
       filterDotnet: ".NET & Web Full-Stack",
       filterAi: "AI & Automation",
       flagshipBadge: "Flagship",
+      comingSoon: "Coming Soon",
+      comingSoonSub: "Interactive live preview in staging",
       highlightsLabel: "Architecture & Highlights",
       flowToggle: "Architecture Flow",
       flowTitle: "System Data Pipeline",
@@ -279,6 +301,23 @@ window.PORTFOLIO_I18N = {
         }
       }
     },
+    pulse: {
+      kicker: "04.5 // LIVE TELEMETRY",
+      title: "Live Engineering Pulse",
+      subtitle: "Real-time GitHub profile metrics synchronized via API (1-hour local cache with resilient fallback).",
+      reposLabel: "Public Repositories",
+      starsLabel: "GitHub Stars",
+      pushLabel: "Latest Commit Activity",
+      stackLabel: "Active Stack Focus",
+      stackValue: "C# / .NET 8 / Python",
+      pushedToday: "Last pushed today",
+      pushedYesterday: "Last pushed 1 day ago",
+      pushedDaysAgo: "Last pushed {n} days ago",
+      sourceLive: "Live GitHub API • Cached 1h",
+      sourceCached: "GitHub Cache • Synced <1h ago",
+      sourceStatic: "Verified Static Snapshot",
+      profileCta: "View GitHub Profile"
+    },
     contact: {
       kicker: "05 // INITIATE HANDSHAKE",
       title: "Let's Build Something Impactful",
@@ -320,6 +359,41 @@ window.PORTFOLIO_I18N = {
       fallbackText: "Having trouble viewing the embedded PDF on this device?",
       fallbackBtn: "Download CV PDF Directly"
     },
+    cmdk: {
+      placeholder: "Search sections, projects, or actions (e.g. Download CV, Arabic, Bader)...",
+      inputAria: "Command palette search input",
+      empty: "No matching commands found.",
+      hintNav: "Navigate",
+      hintRun: "Execute",
+      hintClose: "Close",
+      groups: {
+        actions: "Quick Actions",
+        sections: "Page Sections",
+        projects: "Engineering Projects"
+      },
+      items: {
+        downloadCv: { title: "Download CV (PDF)", sub: "Save Zaid-Muaiql-CV.pdf directly" },
+        viewCv: { title: "Preview CV Modal", sub: "Inspect formatted 2026 resume inline" },
+        switchLang: { title: "Switch to Arabic (عربي)", sub: "Toggle RTL Arabic experience" },
+        toggleTheme: { title: "Toggle Dark / Light Theme", sub: "Circular View Transition switch" },
+        quickScan: { title: "Toggle 15-Second Quick-Scan Mode", sub: "Condensed executive recruiter view" },
+        copyEmail: { title: "Copy Email Address", sub: "zaidmagil1@gmail.com" },
+        openGithub: { title: "Open GitHub Profile", sub: "github.com/Zaidmaqel" },
+        openLinkedin: { title: "Open LinkedIn Profile", sub: "linkedin.com/in/zaid-muaiql" },
+        secAbout: { title: "01. About & Developer Terminal", sub: "Profile, education & interactive console" },
+        secExp: { title: "02. Experience, Training & Honors", sub: "90-Hr ASP.NET Core 8, RPA & hackathons" },
+        secSkills: { title: "03. Technical Capabilities", sub: "C#, .NET 8, EF Core, SQL Server & Python" },
+        secProjects: { title: "04. Featured Engineering Projects", sub: "Inspect system architecture flows" },
+        secPulse: { title: "04.5 Live Engineering Pulse", sub: "GitHub repositories, stars & recent commits" },
+        secContact: { title: "05. Contact & Handshake", sub: "Direct email, WhatsApp & message form" },
+        projBader: { title: "Bader — Public Reporting System", sub: "ASP.NET Core MVC • SignalR • SQL Server" },
+        projOxygen: { title: "Oxygen Consulting Corporate Platform", sub: "ASP.NET Core 8 • Three.js • GSAP" },
+        projHome: { title: "Home Services Booking System", sub: "Flask REST API • SQLite • Multi-Role" },
+        projProtria: { title: "Protria — Arabic AI Voice Assistant", sub: "Raspberry Pi • Python NLP • STT/TTS" },
+        projAurafx: { title: "AuraFX Automated Scalping Engine", sub: "Python • MetaTrader 5 • Risk Engine" },
+        projClash: { title: "ClashBot & Sentiment Classifier", sub: "OpenCV • BERT Transformer NLP" }
+      }
+    },
     footer: {
       tagline: "Engineered with zero dependencies — Vanilla HTML5, CSS3 & Modern ES6+.",
       viewCv: "View CV",
@@ -333,6 +407,12 @@ window.PORTFOLIO_I18N = {
       description:
         "المعرض الهندسي للمهندس زيد حسن سالم معيقل، مطور Full-Stack ومهندس Backend متخصص في ASP.NET Core 8 و C# و Entity Framework Core و SQL Server وبايثون للذكاء الاصطناعي والأتمتة."
     },
+    preloader: {
+      tagline: "جاري تهيئة البنية الهندسية"
+    },
+    cursor: {
+      view: "عرض"
+    },
     nav: {
       skip: "التخطي إلى المحتوى الرئيسي",
       about: "01. نبذة عني",
@@ -340,6 +420,7 @@ window.PORTFOLIO_I18N = {
       skills: "03. المهارات",
       projects: "04. المشاريع",
       contact: "05. التواصل",
+      cmdkAria: "فتح لوحة الأوامر السريعة (Ctrl+K)",
       quickScan: "فحص سريع",
       quickScanAria: "تفعيل وضع الفحص السريع للموظفين خلال 15 ثانية",
       langBtn: "EN",
@@ -369,6 +450,13 @@ window.PORTFOLIO_I18N = {
         "أطور محركات بايثون لمعالجة اللغة العربية والأتمتة اللحظية."
       ],
       bio: "مهندس برمجيات ومطور Full-Stack & Backend حاصل على بكالوريوس نظم المعلومات الحاسوبية، متخصص في بناء الأنظمة الخلفية وتطبيقات الويب المؤسسية باستخدام C# و ASP.NET Core 8 و Entity Framework Core، إلى جانب خبرة عملية في معالجة اللغات الطبيعية (NLP) والأتمتة بلغة بايثون.",
+      availabilityBadge: "متاح للعمل الآن",
+      ammanLabel: "التوقيت المحلي في عمّان",
+      responseSla: "الأردن والخليج — حضوري أو عن بُعد",
+      portraitAlt: "صورة شخصية للمهندس زيد حسن معيقل، مطور Full-Stack .NET و Backend",
+      portraitBadgeRole: "مهندس Full-Stack .NET",
+      portraitBadgeCity: "عمّان، الأردن",
+      portraitBadgeCert: "برنامج 90 ساعة ASP.NET Core 8",
       ctaProjects: "استكشف المشاريع",
       ctaViewCv: "عرض السيرة الذاتية",
       ctaDownloadCv: "تحميل PDF",
@@ -377,6 +465,9 @@ window.PORTFOLIO_I18N = {
       socialEmailAria: "إرسال بريد إلكتروني",
       socialWhatsappAria: "التواصل عبر واتساب",
       scrollHint: "مرّر لاستعراض البنية الهندسية"
+    },
+    marquee: {
+      label: "المنظومة التقنية الأساسية"
     },
     about: {
       kicker: "01 // الملف الهندسي",
@@ -391,7 +482,10 @@ window.PORTFOLIO_I18N = {
       stat2Label: "طبقة البيانات",
       stat2Val: "EF Core & SQL Server",
       stat3Label: "الذكاء والأتمتة",
-      stat3Val: "Python NLP / RPA"
+      stat3Val: "Python NLP / RPA",
+      kpiProjectsLabel: "أنظمة برمجية منجزة",
+      kpiTrainingLabel: "ساعة تدريب ASP.NET 8",
+      kpiGpaLabel: "معدل البكالوريوس"
     },
     terminal: {
       host: "zaid@dotnet-engine:~",
@@ -491,6 +585,8 @@ window.PORTFOLIO_I18N = {
       filterDotnet: "أنظمة .NET والويب",
       filterAi: "الذكاء الاصطناعي والأتمتة",
       flagshipBadge: "مشروع رائد",
+      comingSoon: "قريباً",
+      comingSoonSub: "المعاينة الحية قيد التجهيز",
       highlightsLabel: "أبرز المزايا المعمارية",
       flowToggle: "تدفق البنية المعمارية",
       flowTitle: "مسار تدفق البيانات في النظام",
@@ -603,6 +699,23 @@ window.PORTFOLIO_I18N = {
         }
       }
     },
+    pulse: {
+      kicker: "04.5 // نبض الهندسة المباشر",
+      title: "المؤشرات الحية على GitHub",
+      subtitle: "بيانات محدثة مباشرة من واجهة GitHub API مع تخزين مؤقت لمدة ساعة ونسخة احتياطية موثقة.",
+      reposLabel: "المستودعات العامة",
+      starsLabel: "النجوم على GitHub",
+      pushLabel: "آخر نشاط برمجي",
+      stackLabel: "التركيز الأساسي",
+      stackValue: "C# / .NET 8 / Python",
+      pushedToday: "آخر تحديث برمجي اليوم",
+      pushedYesterday: "آخر تحديث منذ يوم واحد",
+      pushedDaysAgo: "آخر تحديث منذ {n} أيام",
+      sourceLive: "مباشر من GitHub API • تحديث كل ساعة",
+      sourceCached: "من الذاكرة المؤقتة • متزامن حديثاً",
+      sourceStatic: "بيانات مرجعية موثقة",
+      profileCta: "زيارة حساب GitHub"
+    },
     contact: {
       kicker: "05 // تواصل مباشر",
       title: "لنبني معاً أنظمة ذات أثر حقيقي",
@@ -643,6 +756,41 @@ window.PORTFOLIO_I18N = {
       closeAria: "إغلاق نافذة معاينة السيرة الذاتية",
       fallbackText: "هل تواجه صعوبة في عرض ملف PDF المدمج على هذا الجهاز؟",
       fallbackBtn: "تحميل السيرة الذاتية مباشرة"
+    },
+    cmdk: {
+      placeholder: "ابحث عن قسم، مشروع، أو إجراء (مثال: تحميل السيرة، بادر، English)...",
+      inputAria: "بحث لوحة الأوامر السريعة",
+      empty: "لا توجد نتائج مطابقة.",
+      hintNav: "تنقل",
+      hintRun: "تنفيذ",
+      hintClose: "إغلاق",
+      groups: {
+        actions: "إجراءات سريعة",
+        sections: "أقسام الصفحة",
+        projects: "المشاريع الهندسية"
+      },
+      items: {
+        downloadCv: { title: "تحميل السيرة الذاتية (PDF)", sub: "تنزيل ملف Zaid-Muaiql-CV.pdf مباشرة" },
+        viewCv: { title: "معاينة السيرة الذاتية", sub: "عرض السيرة المنسقة داخل النافذة" },
+        switchLang: { title: "Switch to English", sub: "التبديل إلى الواجهة الإنجليزية (LTR)" },
+        toggleTheme: { title: "تبديل المظهر الداكن / الفاتح", sub: "انتقال دائري سلس للمظهر" },
+        quickScan: { title: "تبديل وضع الفحص السريع (15 ثانية)", sub: "عرض تنفيذي مكثف لمديري التوظيف" },
+        copyEmail: { title: "نسخ البريد الإلكتروني", sub: "zaidmagil1@gmail.com" },
+        openGithub: { title: "فتح حساب GitHub", sub: "github.com/Zaidmaqel" },
+        openLinkedin: { title: "فتح حساب LinkedIn", sub: "linkedin.com/in/zaid-muaiql" },
+        secAbout: { title: "01. نبذة عني ووحدة التحكم", sub: "الملف الهندسي والطرفية التفاعلية" },
+        secExp: { title: "02. الخبرات والتكريمات", sub: "برنامج ASP.NET Core 8 والأتمتة والهاكاثونات" },
+        secSkills: { title: "03. المهارات الهندسية", sub: "C# و .NET 8 و EF Core و SQL Server وبايثون" },
+        secProjects: { title: "04. أبرز المشاريع الهندسية", sub: "استعراض المعمارية وتدفق البيانات" },
+        secPulse: { title: "04.5 المؤشرات الحية على GitHub", sub: "المستودعات، النجوم وآخر التحديثات" },
+        secContact: { title: "05. التواصل المباشر", sub: "البريد، واتساب ونموذج المراسلة" },
+        projBader: { title: "بادر — نظام البلاغات المجتمعية", sub: "ASP.NET Core MVC • SignalR • SQL Server" },
+        projOxygen: { title: "منصة Oxygen Consulting المؤسسية", sub: "ASP.NET Core 8 • Three.js • GSAP" },
+        projHome: { title: "نظام حجز الخدمات المنزلية", sub: "Flask REST API • SQLite • متعدد الأدوار" },
+        projProtria: { title: "بروتريا — المساعد الصوتي العربي", sub: "Raspberry Pi • Python NLP • STT/TTS" },
+        projAurafx: { title: "AuraFX — محرك التداول الآلي", sub: "Python • MetaTrader 5 • إدارة المخاطر" },
+        projClash: { title: "ClashBot ومصنّف المشاعر BERT", sub: "OpenCV • BERT Transformer NLP" }
+      }
     },
     footer: {
       tagline: "مبني بدون أي مكتبات خارجية — HTML5 و CSS3 و ES6+.",

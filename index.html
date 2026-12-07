@@ -9,15 +9,40 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#090d16">
 
+  <!-- Canonical & Bilingual Hreflang -->
+  <link rel="canonical" href="https://zaidmaqel.github.io/">
+  <link rel="alternate" hreflang="en" href="https://zaidmaqel.github.io/?lang=en">
+  <link rel="alternate" hreflang="ar-JO" href="https://zaidmaqel.github.io/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://zaidmaqel.github.io/">
+
   <!-- OpenGraph / Social Meta -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zaidmaqel.github.io/">
   <meta property="og:title" content="Zaid Hasan Muaiql — Full-Stack .NET &amp; Backend Software Engineer">
   <meta property="og:description" content="Full-Stack &amp; Backend Software Engineer specializing in ASP.NET Core 8, C#, EF Core, SQL Server, and Python NLP/Automation.">
+  <meta property="og:image" id="ogImageMeta" content="https://zaidmaqel.github.io/assets/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_JO">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zaid Hasan Muaiql — Full-Stack .NET &amp; Backend Software Engineer">
   <meta name="twitter:description" content="ASP.NET Core 8, C#, EF Core, SQL Server &amp; Python NLP Engineering Portfolio.">
+  <meta name="twitter:image" id="twitterImageMeta" content="https://zaidmaqel.github.io/assets/og-en.png">
+
+  <!-- Pre-paint Intro Preloader Skip (Repeat Visits & Reduced Motion) -->
+  <script>
+    (function () {
+      try {
+        if (
+          localStorage.getItem("zm_intro_seen") === "1" ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("skip-preloader");
+        }
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d16'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%2338bdf8'%3E%26lt;ZM/%26gt;%3C/text%3E%3C/svg%3E">
@@ -37,6 +62,8 @@
     "@type": "Person",
     "name": "Zaid Hasan Muaiql",
     "alternateName": "زيد حسن سالم معيقل",
+    "url": "https://zaidmaqel.github.io/",
+    "image": "https://zaidmaqel.github.io/assets/zaid-portrait.webp",
     "jobTitle": "Full-Stack & Backend Software Engineer",
     "description": "Full-Stack & Backend Software Engineer specializing in ASP.NET Core 8, C#, Entity Framework Core, SQL Server, and Python NLP/Automation.",
     "email": "mailto:zaidmagil1@gmail.com",
@@ -68,6 +95,16 @@
   </script>
 </head>
 <body>
+  <!-- Intro Preloader Curtain (< 1.2s, skipped on repeat visits) -->
+  <div class="intro-preloader" id="introPreloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">&lt;ZM /&gt;</div>
+      <div class="preloader-name" id="preloaderText">ZAID HASAN MUAIQL</div>
+      <div class="preloader-sub" data-i18n="preloader.tagline">INITIALIZING .NET ARCHITECTURE</div>
+      <div class="preloader-bar"><span class="preloader-bar-fill"></span></div>
+    </div>
+  </div>
+
   <!-- Neon Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -80,7 +117,7 @@
   <!-- Sticky Glass Navigation Bar -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
-      <a href="#hero" class="brand-logo" aria-label="Zaid Hasan Muaiql Home">
+      <a href="#hero" class="brand-logo" aria-label="Zaid Hasan Muaiql Home" data-magnetic>
         <span class="brand-bracket">&lt;</span><span class="brand-initials">ZM</span><span class="brand-bracket"> /&gt;</span>
       </a>
 
@@ -93,12 +130,20 @@
       </nav>
 
       <div class="nav-controls">
-        <button type="button" id="quickScanToggle" class="pill-btn quick-scan-btn" aria-pressed="false" data-i18n-aria="nav.quickScanAria" aria-label="Toggle 15-Second Recruiter Quick-Scan Mode">
+        <button type="button" id="cmdkTrigger" class="pill-btn cmdk-trigger" data-magnetic data-i18n-aria="nav.cmdkAria" aria-label="Open Command Palette (Ctrl+K)">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <kbd class="cmdk-kbd">Ctrl+K</kbd>
+        </button>
+
+        <button type="button" id="quickScanToggle" class="pill-btn quick-scan-btn" data-magnetic aria-pressed="false" data-i18n-aria="nav.quickScanAria" aria-label="Toggle 15-Second Recruiter Quick-Scan Mode">
           <span class="pulse-dot-sm" aria-hidden="true"></span>
           <span data-i18n="nav.quickScan">Quick-Scan</span>
         </button>
 
-        <button type="button" id="langToggle" class="pill-btn lang-btn" data-i18n-aria="nav.langAria" aria-label="Switch language to Arabic">
+        <button type="button" id="langToggle" class="pill-btn lang-btn" data-magnetic data-i18n-aria="nav.langAria" aria-label="Switch language to Arabic">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -107,7 +152,7 @@
           <span data-i18n="nav.langBtn">عربي</span>
         </button>
 
-        <button type="button" id="themeToggle" class="icon-btn" data-i18n-aria="nav.themeAria" aria-label="Toggle dark or light theme">
+        <button type="button" id="themeToggle" class="icon-btn" data-magnetic data-i18n-aria="nav.themeAria" aria-label="Toggle dark or light theme">
           <svg class="icon-sm icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -160,7 +205,7 @@
     </div>
   </aside>
 
-  <!-- Executive 15-Second Quick-Scan Banner (visible in Quick-Scan Mode) -->
+  <!-- Executive 15-Second Quick-Scan Banner -->
   <div class="quick-scan-banner" id="quickScanBanner" role="region" aria-label="Executive Quick-Scan Bar">
     <div class="container quick-scan-inner">
       <div class="quick-scan-copy">
@@ -177,95 +222,188 @@
   </div>
 
   <main id="mainContent">
-    <!-- Section 00: Hero Section -->
+    <!-- Section 00: Hero Section (2-Column with Arch Portrait & Availability) -->
     <section id="hero" class="hero-section">
-      <div class="container hero-container">
-        <div class="status-badge reveal">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="hero.status">Open for Full-Stack .NET &amp; Backend Engineering Roles</span>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-badge reveal">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Open for Full-Stack .NET &amp; Backend Engineering Roles</span>
+          </div>
+
+          <p class="hero-greeting reveal" data-i18n="hero.greeting">Hi, my name is</p>
+          <h1 class="hero-name reveal" data-i18n="hero.name">Zaid Hasan Muaiql.</h1>
+
+          <div class="hero-typewriter-wrap reveal" aria-live="polite">
+            <span class="prompt-prefix" aria-hidden="true">&gt;_</span>
+            <span id="typewriterText" class="typewriter-text">I architect scalable ASP.NET Core 8 web systems.</span>
+            <span class="typewriter-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-bio reveal" data-i18n="hero.bio">
+            Results-driven Full-Stack &amp; Backend Software Engineer with a B.Sc. in Computer Information Systems, specializing in architecting robust enterprise web applications and APIs using C#, ASP.NET Core 8, and Entity Framework Core, paired with secondary expertise in Python NLP and automation pipelines.
+          </p>
+
+          <!-- Amman Live Availability Card -->
+          <div class="availability-card glass-card reveal" aria-label="Availability and Local Time in Amman">
+            <div class="avail-left">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="avail-status" data-i18n="hero.availabilityBadge">Available Now</span>
+              <span class="avail-sep" aria-hidden="true">•</span>
+              <span class="avail-sla" data-i18n="hero.responseSla">Jordan &amp; Gulf Remote / Onsite</span>
+            </div>
+            <div class="avail-clock">
+              <span class="avail-clock-label" data-i18n="hero.ammanLabel">Amman Local Time</span>
+              <time class="avail-clock-val mono" id="ammanTimeValue" dir="ltr">--:--</time>
+            </div>
+          </div>
+
+          <!-- Primary Stack Strip (Highlighted in Quick-Scan Mode) -->
+          <div class="quick-scan-stack-strip" aria-label="Primary Engineering Stack">
+            <span class="qs-stack-label" data-i18n="quickScan.stackLabel">Primary Stack:</span>
+            <span class="tech-pill">C# / ASP.NET Core 8</span>
+            <span class="tech-pill">EF Core &amp; SQL Server</span>
+            <span class="tech-pill">RESTful APIs / SignalR</span>
+            <span class="tech-pill">Repository Pattern &amp; DI</span>
+            <span class="tech-pill">Python / NLP / RPA</span>
+          </div>
+
+          <div class="hero-cta-row reveal">
+            <a href="#projects" class="btn btn-primary" data-magnetic>
+              <span data-i18n="hero.ctaProjects">Explore Projects</span>
+              <svg class="icon-sm icon-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <button type="button" class="btn btn-secondary open-cv-modal" data-magnetic>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span data-i18n="hero.ctaViewCv">View CV</span>
+            </button>
+
+            <a href="assets/Zaid-Muaiql-CV.pdf" download="Zaid-Muaiql-CV.pdf" class="btn btn-ghost" data-magnetic>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="hero.ctaDownloadCv">Download PDF</span>
+            </a>
+          </div>
+
+          <div class="hero-socials reveal">
+            <a href="https://github.com/Zaidmaqel" target="_blank" rel="noopener noreferrer" class="social-icon-link" data-magnetic data-i18n-aria="hero.socialGithubAria" aria-label="GitHub Profile" title="GitHub: Zaidmaqel">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/zaid-muaiql" target="_blank" rel="noopener noreferrer" class="social-icon-link" data-magnetic data-i18n-aria="hero.socialLinkedinAria" aria-label="LinkedIn Profile" title="LinkedIn: zaid-muaiql">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="mailto:zaidmagil1@gmail.com" class="social-icon-link" data-magnetic data-i18n-aria="hero.socialEmailAria" aria-label="Send Email" title="zaidmagil1@gmail.com">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Email</span>
+            </a>
+
+            <a href="https://wa.me/962788463363" target="_blank" rel="noopener noreferrer" class="social-icon-link" data-magnetic data-i18n-aria="hero.socialWhatsappAria" aria-label="Chat on WhatsApp" title="+962 788 463 363">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
 
-        <p class="hero-greeting reveal" data-i18n="hero.greeting">Hi, my name is</p>
-        <h1 class="hero-name reveal" data-i18n="hero.name">Zaid Hasan Muaiql.</h1>
+        <!-- Right Column: Arch-Shaped Hero Portrait Stage -->
+        <div class="hero-portrait-col reveal" id="heroPortraitParallax">
+          <div class="portrait-stage" id="portraitStage">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-arch-shell">
+              <div class="portrait-conic-ring" aria-hidden="true"></div>
+              <div class="portrait-arch-mask">
+                <picture>
+                  <source srcset="assets/zaid-portrait.webp" type="image/webp">
+                  <img
+                    src="assets/zaid-portrait.jpg"
+                    alt="Portrait of Zaid Hasan Muaiql, Full-Stack .NET &amp; Backend Software Engineer"
+                    data-i18n-alt="hero.portraitAlt"
+                    width="400"
+                    height="400"
+                    loading="eager"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="portrait-img"
+                    id="heroPortraitImg"
+                  >
+                </picture>
+                <div class="portrait-duotone" aria-hidden="true"></div>
+                <div class="portrait-glare" id="portraitGlare" aria-hidden="true"></div>
+              </div>
+            </div>
 
-        <div class="hero-typewriter-wrap reveal" aria-live="polite">
-          <span class="prompt-prefix" aria-hidden="true">&gt;_</span>
-          <span id="typewriterText" class="typewriter-text">I architect scalable ASP.NET Core 8 web systems.</span>
-          <span class="typewriter-cursor" aria-hidden="true">|</span>
+            <!-- Floating Glass Badges -->
+            <div class="portrait-badge badge-top-start glass-card">
+              <span class="pulse-dot-sm" aria-hidden="true"></span>
+              <span data-i18n="hero.portraitBadgeRole">Full-Stack .NET Engineer</span>
+            </div>
+
+            <div class="portrait-badge badge-mid-end glass-card">
+              <span class="badge-mono-icon" aria-hidden="true">JO</span>
+              <span data-i18n="hero.portraitBadgeCity">Amman, Jordan</span>
+            </div>
+
+            <div class="portrait-badge badge-bottom-start glass-card">
+              <span class="badge-mono-icon" aria-hidden="true">.NET 8</span>
+              <span data-i18n="hero.portraitBadgeCert">90-Hr ASP.NET Core 8 Program</span>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <p class="hero-bio reveal" data-i18n="hero.bio">
-          Results-driven Full-Stack &amp; Backend Software Engineer with a B.Sc. in Computer Information Systems, specializing in architecting robust enterprise web applications and APIs using C#, ASP.NET Core 8, and Entity Framework Core, paired with secondary expertise in Python NLP and automation pipelines.
-        </p>
-
-        <!-- Primary Stack Strip (Highlighted in Quick-Scan Mode) -->
-        <div class="quick-scan-stack-strip" aria-label="Primary Engineering Stack">
-          <span class="qs-stack-label" data-i18n="quickScan.stackLabel">Primary Stack:</span>
-          <span class="tech-pill">C# / ASP.NET Core 8</span>
-          <span class="tech-pill">EF Core &amp; SQL Server</span>
-          <span class="tech-pill">RESTful APIs / SignalR</span>
-          <span class="tech-pill">Repository Pattern &amp; DI</span>
-          <span class="tech-pill">Python / NLP / RPA</span>
-        </div>
-
-        <div class="hero-cta-row reveal">
-          <a href="#projects" class="btn btn-primary magnetic-btn">
-            <span data-i18n="hero.ctaProjects">Explore Projects</span>
-            <svg class="icon-sm icon-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-
-          <button type="button" class="btn btn-secondary magnetic-btn open-cv-modal">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-            <span data-i18n="hero.ctaViewCv">View CV</span>
-          </button>
-
-          <a href="assets/Zaid-Muaiql-CV.pdf" download="Zaid-Muaiql-CV.pdf" class="btn btn-ghost magnetic-btn">
-            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span data-i18n="hero.ctaDownloadCv">Download PDF</span>
-          </a>
-        </div>
-
-        <div class="hero-socials reveal">
-          <a href="https://github.com/Zaidmaqel" target="_blank" rel="noopener noreferrer" class="social-icon-link" data-i18n-aria="hero.socialGithubAria" aria-label="GitHub Profile" title="GitHub: Zaidmaqel">
-            <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>GitHub</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/zaid-muaiql" target="_blank" rel="noopener noreferrer" class="social-icon-link" data-i18n-aria="hero.socialLinkedinAria" aria-label="LinkedIn Profile" title="LinkedIn: zaid-muaiql">
-            <svg class="icon-md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-
-          <a href="mailto:zaidmagil1@gmail.com" class="social-icon-link" data-i18n-aria="hero.socialEmailAria" aria-label="Send Email" title="zaidmagil1@gmail.com">
-            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-            <span>Email</span>
-          </a>
-
-          <a href="https://wa.me/962788463363" target="_blank" rel="noopener noreferrer" class="social-icon-link" data-i18n-aria="hero.socialWhatsappAria" aria-label="Chat on WhatsApp" title="+962 788 463 363">
-            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span>WhatsApp</span>
-          </a>
+      <!-- Infinite Tech-Stack Marquee -->
+      <div class="tech-marquee-wrap" aria-label="Core Engineering Stack Marquee">
+        <div class="marquee-mask">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="marquee-item"><span class="m-dot"></span>ASP.NET Core 8 MVC</span>
+              <span class="marquee-item"><span class="m-dot"></span>C# 12 &amp; OOP</span>
+              <span class="marquee-item"><span class="m-dot"></span>Entity Framework Core</span>
+              <span class="marquee-item"><span class="m-dot"></span>Microsoft SQL Server</span>
+              <span class="marquee-item"><span class="m-dot"></span>RESTful Web APIs</span>
+              <span class="marquee-item"><span class="m-dot"></span>SignalR Real-Time</span>
+              <span class="marquee-item"><span class="m-dot"></span>Repository Pattern &amp; DI</span>
+              <span class="marquee-item"><span class="m-dot"></span>Python &amp; BERT NLP</span>
+              <span class="marquee-item"><span class="m-dot"></span>Blue Prism RPA</span>
+              <span class="marquee-item"><span class="m-dot"></span>OpenCV &amp; Raspberry Pi</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item"><span class="m-dot"></span>ASP.NET Core 8 MVC</span>
+              <span class="marquee-item"><span class="m-dot"></span>C# 12 &amp; OOP</span>
+              <span class="marquee-item"><span class="m-dot"></span>Entity Framework Core</span>
+              <span class="marquee-item"><span class="m-dot"></span>Microsoft SQL Server</span>
+              <span class="marquee-item"><span class="m-dot"></span>RESTful Web APIs</span>
+              <span class="marquee-item"><span class="m-dot"></span>SignalR Real-Time</span>
+              <span class="marquee-item"><span class="m-dot"></span>Repository Pattern &amp; DI</span>
+              <span class="marquee-item"><span class="m-dot"></span>Python &amp; BERT NLP</span>
+              <span class="marquee-item"><span class="m-dot"></span>Blue Prism RPA</span>
+              <span class="marquee-item"><span class="m-dot"></span>OpenCV &amp; Raspberry Pi</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -273,9 +411,25 @@
     <!-- Section 01: About Me + Interactive Developer Console -->
     <section id="about" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker" data-i18n="about.kicker">01 // SYSTEM PROFILE</span>
-          <h2 class="section-title" data-i18n="about.title">About &amp; Engineering Console</h2>
+        <div class="section-header line-reveal">
+          <div class="line-reveal-mask"><span class="section-kicker line-reveal-inner" data-i18n="about.kicker">01 // SYSTEM PROFILE</span></div>
+          <div class="line-reveal-mask"><h2 class="section-title line-reveal-inner" data-i18n="about.title">About &amp; Engineering Console</h2></div>
+        </div>
+
+        <!-- Count-Up Executive Metrics Strip -->
+        <div class="kpi-strip reveal">
+          <div class="spotlight-card glass-card kpi-card">
+            <span class="kpi-value mono" data-count-to="6" data-suffix="+">0</span>
+            <span class="kpi-label" data-i18n="about.kpiProjectsLabel">Shipped Systems</span>
+          </div>
+          <div class="spotlight-card glass-card kpi-card">
+            <span class="kpi-value mono" data-count-to="90" data-suffix="h">0</span>
+            <span class="kpi-label" data-i18n="about.kpiTrainingLabel">ASP.NET 8 Training Hrs</span>
+          </div>
+          <div class="spotlight-card glass-card kpi-card">
+            <span class="kpi-value mono" data-count-to="3.0" data-decimals="1" data-suffix=" / 4.0">0.0</span>
+            <span class="kpi-label" data-i18n="about.kpiGpaLabel">B.Sc. CIS GPA</span>
+          </div>
         </div>
 
         <div class="about-grid">
@@ -371,10 +525,10 @@
     <!-- Section 02: Experience, Training & Honors -->
     <section id="experience" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker" data-i18n="experience.kicker">02 // PRODUCTION TIMELINE</span>
-          <h2 class="section-title" data-i18n="experience.title">Experience, Training &amp; Honors</h2>
-          <p class="section-subtitle" data-i18n="experience.subtitle">Hands-on engineering programs, enterprise automation delivery, and competitive recognitions.</p>
+        <div class="section-header line-reveal">
+          <div class="line-reveal-mask"><span class="section-kicker line-reveal-inner" data-i18n="experience.kicker">02 // PRODUCTION TIMELINE</span></div>
+          <div class="line-reveal-mask"><h2 class="section-title line-reveal-inner" data-i18n="experience.title">Experience, Training &amp; Honors</h2></div>
+          <div class="line-reveal-mask"><p class="section-subtitle line-reveal-inner" data-i18n="experience.subtitle">Hands-on engineering programs, enterprise automation delivery, and competitive recognitions.</p></div>
         </div>
 
         <div class="timeline">
@@ -454,10 +608,10 @@
     <!-- Section 03: Technical Capabilities -->
     <section id="skills" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker" data-i18n="skills.kicker">03 // TECHNICAL MATRIX</span>
-          <h2 class="section-title" data-i18n="skills.title">Technical Capabilities</h2>
-          <p class="section-subtitle" data-i18n="skills.subtitle">Production-tested languages, frameworks, architectural patterns, and automation tooling.</p>
+        <div class="section-header line-reveal">
+          <div class="line-reveal-mask"><span class="section-kicker line-reveal-inner" data-i18n="skills.kicker">03 // TECHNICAL MATRIX</span></div>
+          <div class="line-reveal-mask"><h2 class="section-title line-reveal-inner" data-i18n="skills.title">Technical Capabilities</h2></div>
+          <div class="line-reveal-mask"><p class="section-subtitle line-reveal-inner" data-i18n="skills.subtitle">Production-tested languages, frameworks, architectural patterns, and automation tooling.</p></div>
         </div>
 
         <div class="skills-grid">
@@ -570,10 +724,10 @@
     <!-- Section 04: Featured Engineering Projects -->
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker" data-i18n="projects.kicker">04 // SHIPPED SYSTEMS</span>
-          <h2 class="section-title" data-i18n="projects.title">Featured Engineering Projects</h2>
-          <p class="section-subtitle" data-i18n="projects.subtitle">Inspect the system architecture and live data pipelines behind every flagship build.</p>
+        <div class="section-header line-reveal">
+          <div class="line-reveal-mask"><span class="section-kicker line-reveal-inner" data-i18n="projects.kicker">04 // SHIPPED SYSTEMS</span></div>
+          <div class="line-reveal-mask"><h2 class="section-title line-reveal-inner" data-i18n="projects.title">Featured Engineering Projects</h2></div>
+          <div class="line-reveal-mask"><p class="section-subtitle line-reveal-inner" data-i18n="projects.subtitle">Inspect the system architecture and live data pipelines behind every flagship build.</p></div>
         </div>
 
         <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
@@ -584,34 +738,34 @@
 
         <div class="projects-grid" id="projectsGrid">
           <!-- 1. Bader — Public Reporting System (Flagship) -->
-          <article class="spotlight-card glass-card project-card reveal" data-category="dotnet" data-flagship="true">
-            <div class="project-media project-media-svg">
+          <article id="project-bader" class="spotlight-card glass-card project-card tilt-card reveal" data-category="dotnet" data-flagship="true">
+            <div class="project-media">
               <span class="project-flagship-badge" data-i18n="projects.flagshipBadge">Flagship</span>
-              <svg viewBox="0 0 480 240" class="arch-hero-svg" role="img" aria-label="Bader Municipal Reporting Architecture Graphic">
-                <defs>
-                  <linearGradient id="baderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#0f172a"/>
-                    <stop offset="100%" stop-color="#1e1b4b"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="240" fill="url(#baderGrad)"/>
-                <g stroke="rgba(56,189,248,0.16)" stroke-width="1">
-                  <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/><line x1="0" y1="180" x2="480" y2="180"/>
-                  <line x1="120" y1="0" x2="120" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="360" y1="0" x2="360" y2="240"/>
-                </g>
-                <rect x="44" y="88" width="96" height="64" rx="10" fill="rgba(17,24,39,0.9)" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="92" y="116" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">Citizen</text>
-                <text x="92" y="134" text-anchor="middle" fill="#38bdf8" font-family="Fira Code, monospace" font-size="10">Leaflet UI</text>
-                <line x1="140" y1="120" x2="186" y2="120" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
-                <rect x="186" y="76" width="114" height="88" rx="10" fill="rgba(17,24,39,0.95)" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="243" y="106" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">ASP.NET 8</text>
-                <text x="243" y="124" text-anchor="middle" fill="#10b981" font-family="Fira Code, monospace" font-size="10">SignalR Hub</text>
-                <text x="243" y="142" text-anchor="middle" fill="#94a3b8" font-family="Fira Code, monospace" font-size="9">Repo + DI + RBAC</text>
-                <line x1="300" y1="120" x2="344" y2="120" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
-                <rect x="344" y="88" width="94" height="64" rx="10" fill="rgba(17,24,39,0.9)" stroke="#10b981" stroke-width="1.5"/>
-                <text x="391" y="116" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">EF Core</text>
-                <text x="391" y="134" text-anchor="middle" fill="#10b981" font-family="Fira Code, monospace" font-size="10">SQL Server</text>
-              </svg>
+              <div class="browser-mockup" dir="ltr">
+                <div class="browser-chrome">
+                  <span class="bm-dots"><i></i><i></i><i></i></span>
+                  <span class="bm-url">bader.municipality.jo/reports</span>
+                </div>
+                <div class="browser-viewport bm-bader">
+                  <div class="bm-sidebar">
+                    <span class="bm-line w-70"></span>
+                    <span class="bm-line w-50"></span>
+                    <span class="bm-line w-85"></span>
+                    <span class="bm-pill-ok">SignalR Live</span>
+                  </div>
+                  <div class="bm-main">
+                    <div class="bm-stat-grid">
+                      <div class="bm-mini-card"><span>OPEN</span><strong>142</strong></div>
+                      <div class="bm-mini-card"><span>ACTIVE</span><strong>38</strong></div>
+                      <div class="bm-mini-card"><span>RESOLVED</span><strong>910</strong></div>
+                    </div>
+                    <div class="bm-map-bar">
+                      <span class="bm-pulse-pin"></span>
+                      <span class="bm-line w-60"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-row">
@@ -650,6 +804,13 @@
                 <div class="arch-flow-drawer">
                   <div class="arch-flow-inner">
                     <span class="arch-flow-caption" data-i18n="projects.flowTitle">System Data Pipeline</span>
+                    <div class="arch-svg-track" dir="ltr" aria-hidden="true">
+                      <svg class="arch-svg-flow" viewBox="0 0 360 22" preserveAspectRatio="none">
+                        <path class="arch-svg-base" d="M 8 11 L 352 11"/>
+                        <path class="arch-svg-line" d="M 8 11 L 352 11"/>
+                        <circle class="arch-packet" cx="8" cy="11" r="4"/>
+                      </svg>
+                    </div>
                     <div class="arch-nodes">
                       <span class="arch-node" data-i18n="projects.items.bader.flow.0">Citizen UI</span>
                       <span class="arch-arrow" aria-hidden="true">➔</span>
@@ -666,7 +827,7 @@
               </div>
 
               <div class="project-actions">
-                <a href="https://github.com/Zaidmaqel/Bader-Project" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <a href="https://github.com/Zaidmaqel/Bader-Project" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-magnetic>
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                   </svg>
@@ -676,8 +837,8 @@
             </div>
           </article>
 
-          <!-- 2. Oxygen Consulting Corporate Platform (Flagship) -->
-          <article class="spotlight-card glass-card project-card reveal" data-category="dotnet" data-flagship="true">
+          <!-- 2. Oxygen Consulting Corporate Platform (Flagship — First real screenshot eager-loaded) -->
+          <article id="project-oxygen" class="spotlight-card glass-card project-card tilt-card reveal" data-category="dotnet" data-flagship="true">
             <div class="project-media">
               <span class="project-flagship-badge" data-i18n="projects.flagshipBadge">Flagship</span>
               <img
@@ -686,7 +847,11 @@
                 data-src-en="assets/projects/oxygen-en.png"
                 data-src-ar="assets/projects/oxygen-ar.png"
                 alt="Oxygen Consulting Bilingual ASP.NET Core 8 Platform Screenshot"
-                loading="lazy"
+                width="1440"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="project-zoom-img"
               >
             </div>
             <div class="project-body">
@@ -726,6 +891,13 @@
                 <div class="arch-flow-drawer">
                   <div class="arch-flow-inner">
                     <span class="arch-flow-caption" data-i18n="projects.flowTitle">System Data Pipeline</span>
+                    <div class="arch-svg-track" dir="ltr" aria-hidden="true">
+                      <svg class="arch-svg-flow" viewBox="0 0 360 22" preserveAspectRatio="none">
+                        <path class="arch-svg-base" d="M 8 11 L 352 11"/>
+                        <path class="arch-svg-line" d="M 8 11 L 352 11"/>
+                        <circle class="arch-packet" cx="8" cy="11" r="4"/>
+                      </svg>
+                    </div>
                     <div class="arch-nodes">
                       <span class="arch-node" data-i18n="projects.items.oxygen.flow.0">Bilingual RTL/LTR View</span>
                       <span class="arch-arrow" aria-hidden="true">➔</span>
@@ -740,7 +912,7 @@
               </div>
 
               <div class="project-actions">
-                <a href="https://github.com/Zaidmaqel/oxygen-consulting-website" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <a href="https://github.com/Zaidmaqel/oxygen-consulting-website" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-magnetic>
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                   </svg>
@@ -750,35 +922,31 @@
             </div>
           </article>
 
-          <!-- 3. Home Services Booking System -->
-          <article class="spotlight-card glass-card project-card reveal" data-category="dotnet" data-flagship="false">
-            <div class="project-media project-media-svg">
-              <svg viewBox="0 0 480 240" class="arch-hero-svg" role="img" aria-label="Home Services Booking REST API Graphic">
-                <defs>
-                  <linearGradient id="homeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#090d16"/>
-                    <stop offset="100%" stop-color="#0f2942"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="240" fill="url(#homeGrad)"/>
-                <g stroke="rgba(129,140,248,0.16)" stroke-width="1">
-                  <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/><line x1="0" y1="180" x2="480" y2="180"/>
-                  <line x1="120" y1="0" x2="120" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="360" y1="0" x2="360" y2="240"/>
-                </g>
-                <rect x="44" y="64" width="110" height="44" rx="8" fill="rgba(17,24,39,0.9)" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="99" y="90" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">Client Portal</text>
-                <rect x="44" y="132" width="110" height="44" rx="8" fill="rgba(17,24,39,0.9)" stroke="#818cf8" stroke-width="1.5"/>
-                <text x="99" y="158" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">Contractor UI</text>
-                <line x1="154" y1="86" x2="198" y2="112" stroke="#38bdf8" stroke-width="1.8"/>
-                <line x1="154" y1="154" x2="198" y2="128" stroke="#818cf8" stroke-width="1.8"/>
-                <rect x="198" y="82" width="110" height="76" rx="10" fill="rgba(17,24,39,0.95)" stroke="#10b981" stroke-width="1.5"/>
-                <text x="253" y="112" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">Flask API</text>
-                <text x="253" y="132" text-anchor="middle" fill="#10b981" font-family="Fira Code, monospace" font-size="10">Role Auth Guard</text>
-                <line x1="308" y1="120" x2="350" y2="120" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
-                <rect x="350" y="88" width="90" height="64" rx="10" fill="rgba(17,24,39,0.9)" stroke="#38bdf8" stroke-width="1.5"/>
-                <text x="395" y="116" text-anchor="middle" fill="#f8fafc" font-family="Fira Code, monospace" font-size="11">SQLite</text>
-                <text x="395" y="134" text-anchor="middle" fill="#38bdf8" font-family="Fira Code, monospace" font-size="10">Bookings DB</text>
-              </svg>
+          <!-- 3. Home Services Booking System (Browser-Frame Mockup + Coming Soon) -->
+          <article id="project-homeservices" class="spotlight-card glass-card project-card tilt-card reveal" data-category="dotnet" data-flagship="false">
+            <div class="project-media">
+              <div class="browser-mockup" dir="ltr">
+                <div class="browser-chrome">
+                  <span class="bm-dots"><i></i><i></i><i></i></span>
+                  <span class="bm-url">localhost:5000/api/bookings</span>
+                </div>
+                <div class="browser-viewport bm-homeservices">
+                  <div class="bm-stat-grid">
+                    <div class="bm-mini-card"><span>CLIENTS</span><strong>RBAC</strong></div>
+                    <div class="bm-mini-card"><span>SLOTS</span><strong>SYNC</strong></div>
+                    <div class="bm-mini-card"><span>DB</span><strong>SQLite</strong></div>
+                  </div>
+                  <div class="bm-table-rows">
+                    <span class="bm-line w-85"></span>
+                    <span class="bm-line w-70"></span>
+                    <span class="bm-line w-50"></span>
+                  </div>
+                </div>
+                <div class="coming-soon-overlay">
+                  <span class="coming-soon-pill" data-i18n="projects.comingSoon">Coming Soon</span>
+                  <span class="coming-soon-sub" data-i18n="projects.comingSoonSub">Interactive live preview in staging</span>
+                </div>
+              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-row">
@@ -817,6 +985,13 @@
                 <div class="arch-flow-drawer">
                   <div class="arch-flow-inner">
                     <span class="arch-flow-caption" data-i18n="projects.flowTitle">System Data Pipeline</span>
+                    <div class="arch-svg-track" dir="ltr" aria-hidden="true">
+                      <svg class="arch-svg-flow" viewBox="0 0 360 22" preserveAspectRatio="none">
+                        <path class="arch-svg-base" d="M 8 11 L 352 11"/>
+                        <path class="arch-svg-line" d="M 8 11 L 352 11"/>
+                        <circle class="arch-packet" cx="8" cy="11" r="4"/>
+                      </svg>
+                    </div>
                     <div class="arch-nodes">
                       <span class="arch-node" data-i18n="projects.items.homeServices.flow.0">Client/Provider UI</span>
                       <span class="arch-arrow" aria-hidden="true">➔</span>
@@ -842,15 +1017,29 @@
             </div>
           </article>
 
-          <!-- 4. Protria — Embedded Arabic AI Voice Assistant (Flagship) -->
-          <article class="spotlight-card glass-card project-card reveal" data-category="ai" data-flagship="true">
+          <!-- 4. Protria — Embedded Arabic AI Voice Assistant (Browser-Frame Mockup + Coming Soon) -->
+          <article id="project-protria" class="spotlight-card glass-card project-card tilt-card reveal" data-category="ai" data-flagship="true">
             <div class="project-media">
               <span class="project-flagship-badge" data-i18n="projects.flagshipBadge">Flagship</span>
-              <img
-                src="assets/projects/protria-kiosk.png"
-                alt="Protria Embedded Arabic AI Voice Assistant Kiosk Concept"
-                loading="lazy"
-              >
+              <div class="browser-mockup" dir="ltr">
+                <div class="browser-chrome">
+                  <span class="bm-dots"><i></i><i></i><i></i></span>
+                  <span class="bm-url">protria.local/voice-engine</span>
+                </div>
+                <div class="browser-viewport bm-protria">
+                  <div class="bm-voice-wave" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="bm-voice-meta">
+                    <span class="bm-pill-ok">Arabic STT / TTS</span>
+                    <span class="bm-line w-70"></span>
+                  </div>
+                </div>
+                <div class="coming-soon-overlay">
+                  <span class="coming-soon-pill" data-i18n="projects.comingSoon">Coming Soon</span>
+                  <span class="coming-soon-sub" data-i18n="projects.comingSoonSub">Interactive live preview in staging</span>
+                </div>
+              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-row">
@@ -889,6 +1078,13 @@
                 <div class="arch-flow-drawer">
                   <div class="arch-flow-inner">
                     <span class="arch-flow-caption" data-i18n="projects.flowTitle">System Data Pipeline</span>
+                    <div class="arch-svg-track" dir="ltr" aria-hidden="true">
+                      <svg class="arch-svg-flow" viewBox="0 0 360 22" preserveAspectRatio="none">
+                        <path class="arch-svg-base" d="M 8 11 L 352 11"/>
+                        <path class="arch-svg-line" d="M 8 11 L 352 11"/>
+                        <circle class="arch-packet" cx="8" cy="11" r="4"/>
+                      </svg>
+                    </div>
                     <div class="arch-nodes">
                       <span class="arch-node" data-i18n="projects.items.protria.flow.0">Mic Input</span>
                       <span class="arch-arrow" aria-hidden="true">➔</span>
@@ -903,7 +1099,7 @@
               </div>
 
               <div class="project-actions">
-                <a href="https://github.com/Zaidmaqel/Protria" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <a href="https://github.com/Zaidmaqel/Protria" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-magnetic>
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                   </svg>
@@ -913,28 +1109,28 @@
             </div>
           </article>
 
-          <!-- 5. AuraFX Automated Scalping Engine -->
-          <article class="spotlight-card glass-card project-card reveal" data-category="ai" data-flagship="false">
-            <div class="project-media project-media-svg">
-              <svg viewBox="0 0 480 240" class="arch-hero-svg" role="img" aria-label="AuraFX Algorithmic Trading Telemetry Graphic">
-                <defs>
-                  <linearGradient id="auraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#090d16"/>
-                    <stop offset="100%" stop-color="#062822"/>
-                  </linearGradient>
-                </defs>
-                <rect width="480" height="240" fill="url(#auraGrad)"/>
-                <g stroke="rgba(16,185,129,0.14)" stroke-width="1">
-                  <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/><line x1="0" y1="180" x2="480" y2="180"/>
-                  <line x1="120" y1="0" x2="120" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="360" y1="0" x2="360" y2="240"/>
-                </g>
-                <polyline points="24,185 88,162 142,170 202,124 260,136 324,78 386,92 456,42" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="324" cy="78" r="5" fill="#38bdf8"/>
-                <circle cx="456" cy="42" r="5" fill="#10b981"/>
-                <rect x="28" y="24" width="170" height="50" rx="8" fill="rgba(9,13,22,0.88)" stroke="rgba(56,189,248,0.4)" stroke-width="1"/>
-                <text x="42" y="45" fill="#38bdf8" font-family="Fira Code, monospace" font-size="11">XAUUSD // MT5 ENGINE</text>
-                <text x="42" y="63" fill="#10b981" font-family="Fira Code, monospace" font-size="10">RISK_GUARD: ACTIVE</text>
-              </svg>
+          <!-- 5. AuraFX Automated Scalping Engine (Browser-Frame Mockup + Coming Soon) -->
+          <article id="project-aurafx" class="spotlight-card glass-card project-card tilt-card reveal" data-category="ai" data-flagship="false">
+            <div class="project-media">
+              <div class="browser-mockup" dir="ltr">
+                <div class="browser-chrome">
+                  <span class="bm-dots"><i></i><i></i><i></i></span>
+                  <span class="bm-url">aurafx.engine/mt5-telemetry</span>
+                </div>
+                <div class="browser-viewport bm-aurafx">
+                  <div class="bm-aura-head">
+                    <span>XAUUSD • US30</span>
+                    <span class="bm-pill-ok">RISK GUARD ON</span>
+                  </div>
+                  <svg viewBox="0 0 280 70" class="bm-sparkline" aria-hidden="true">
+                    <polyline points="4,58 42,46 80,50 120,30 162,36 205,16 244,22 276,8" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="coming-soon-overlay">
+                  <span class="coming-soon-pill" data-i18n="projects.comingSoon">Coming Soon</span>
+                  <span class="coming-soon-sub" data-i18n="projects.comingSoonSub">Interactive live preview in staging</span>
+                </div>
+              </div>
             </div>
             <div class="project-body">
               <div class="project-meta-row">
@@ -973,6 +1169,13 @@
                 <div class="arch-flow-drawer">
                   <div class="arch-flow-inner">
                     <span class="arch-flow-caption" data-i18n="projects.flowTitle">System Data Pipeline</span>
+                    <div class="arch-svg-track" dir="ltr" aria-hidden="true">
+                      <svg class="arch-svg-flow" viewBox="0 0 360 22" preserveAspectRatio="none">
+                        <path class="arch-svg-base" d="M 8 11 L 352 11"/>
+                        <path class="arch-svg-line" d="M 8 11 L 352 11"/>
+                        <circle class="arch-packet" cx="8" cy="11" r="4"/>
+                      </svg>
+                    </div>
                     <div class="arch-nodes">
                       <span class="arch-node" data-i18n="projects.items.aurafx.flow.0">Telegram Signal Stream</span>
                       <span class="arch-arrow" aria-hidden="true">➔</span>
@@ -998,13 +1201,17 @@
             </div>
           </article>
 
-          <!-- 6. ClashBot & Sentiment Emotion Classifier -->
-          <article class="spotlight-card glass-card project-card reveal" data-category="ai" data-flagship="false">
+          <!-- 6. ClashBot & Sentiment Emotion Classifier (Real OpenCV screenshot, lazy-loaded) -->
+          <article id="project-clashbot" class="spotlight-card glass-card project-card tilt-card reveal" data-category="ai" data-flagship="false">
             <div class="project-media">
               <img
                 src="assets/projects/clashbot-cv.png"
                 alt="ClashBot OpenCV Region-of-Interest Calibration Overlay"
+                width="405"
+                height="610"
                 loading="lazy"
+                decoding="async"
+                class="project-zoom-img"
               >
             </div>
             <div class="project-body">
@@ -1044,6 +1251,13 @@
                 <div class="arch-flow-drawer">
                   <div class="arch-flow-inner">
                     <span class="arch-flow-caption" data-i18n="projects.flowTitle">System Data Pipeline</span>
+                    <div class="arch-svg-track" dir="ltr" aria-hidden="true">
+                      <svg class="arch-svg-flow" viewBox="0 0 360 22" preserveAspectRatio="none">
+                        <path class="arch-svg-base" d="M 8 11 L 352 11"/>
+                        <path class="arch-svg-line" d="M 8 11 L 352 11"/>
+                        <circle class="arch-packet" cx="8" cy="11" r="4"/>
+                      </svg>
+                    </div>
                     <div class="arch-nodes">
                       <span class="arch-node" data-i18n="projects.items.clashbot.flow.0">Screen/Text Stream</span>
                       <span class="arch-arrow" aria-hidden="true">➔</span>
@@ -1058,7 +1272,7 @@
               </div>
 
               <div class="project-actions">
-                <a href="https://github.com/Zaidmaqel/bert-sentiment-emotion-detector" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <a href="https://github.com/Zaidmaqel/bert-sentiment-emotion-detector" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-magnetic>
                   <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                   </svg>
@@ -1071,13 +1285,54 @@
       </div>
     </section>
 
+    <!-- Section 04.5: Live Engineering Pulse (GitHub API + 1h Cache + Fallback) -->
+    <section id="pulse" class="section pulse-section">
+      <div class="container">
+        <div class="section-header line-reveal">
+          <div class="line-reveal-mask"><span class="section-kicker line-reveal-inner" data-i18n="pulse.kicker">04.5 // LIVE TELEMETRY</span></div>
+          <div class="line-reveal-mask"><h2 class="section-title line-reveal-inner" data-i18n="pulse.title">Live Engineering Pulse</h2></div>
+          <div class="line-reveal-mask"><p class="section-subtitle line-reveal-inner" data-i18n="pulse.subtitle">Real-time GitHub profile metrics synchronized via API (1-hour local cache with resilient fallback).</p></div>
+        </div>
+
+        <div class="pulse-grid reveal">
+          <article class="spotlight-card glass-card pulse-card">
+            <span class="pulse-card-label" data-i18n="pulse.reposLabel">Public Repositories</span>
+            <strong class="pulse-card-val mono" id="pulseReposVal" data-count-to="11">11</strong>
+          </article>
+
+          <article class="spotlight-card glass-card pulse-card">
+            <span class="pulse-card-label" data-i18n="pulse.starsLabel">GitHub Stars</span>
+            <strong class="pulse-card-val mono" id="pulseStarsVal" data-count-to="0">0</strong>
+          </article>
+
+          <article class="spotlight-card glass-card pulse-card">
+            <span class="pulse-card-label" data-i18n="pulse.pushLabel">Latest Commit Activity</span>
+            <strong class="pulse-card-val pulse-card-val-sm" id="pulseLastPushVal">Last pushed today</strong>
+          </article>
+
+          <article class="spotlight-card glass-card pulse-card">
+            <span class="pulse-card-label" data-i18n="pulse.stackLabel">Active Stack Focus</span>
+            <strong class="pulse-card-val pulse-card-val-sm mono" data-i18n="pulse.stackValue">C# / .NET 8 / Python</strong>
+          </article>
+        </div>
+
+        <div class="pulse-footer-bar reveal">
+          <span class="pulse-source-pill">
+            <span class="pulse-dot-sm" aria-hidden="true"></span>
+            <span id="pulseSourceLabel" data-i18n="pulse.sourceStatic">Verified Static Snapshot</span>
+          </span>
+          <a href="https://github.com/Zaidmaqel" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary" data-magnetic data-i18n="pulse.profileCta">View GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 05: Contact -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker" data-i18n="contact.kicker">05 // INITIATE HANDSHAKE</span>
-          <h2 class="section-title" data-i18n="contact.title">Let's Build Something Impactful</h2>
-          <p class="section-subtitle" data-i18n="contact.subtitle">Available for Full-Stack .NET, Backend, and Software Engineering roles across Jordan and the Gulf region. Let's discuss how I can contribute to your engineering team.</p>
+        <div class="section-header line-reveal">
+          <div class="line-reveal-mask"><span class="section-kicker line-reveal-inner" data-i18n="contact.kicker">05 // INITIATE HANDSHAKE</span></div>
+          <div class="line-reveal-mask"><h2 class="section-title line-reveal-inner" data-i18n="contact.title">Let's Build Something Impactful</h2></div>
+          <div class="line-reveal-mask"><p class="section-subtitle line-reveal-inner" data-i18n="contact.subtitle">Available for Full-Stack .NET, Backend, and Software Engineering roles across Jordan and the Gulf region. Let's discuss how I can contribute to your engineering team.</p></div>
         </div>
 
         <div class="contact-grid">
@@ -1089,7 +1344,7 @@
                   <span class="contact-label" data-i18n="contact.emailLabel">Direct Email</span>
                   <a href="mailto:zaidmagil1@gmail.com" class="contact-value mono">zaidmagil1@gmail.com</a>
                 </div>
-                <button type="button" id="copyEmailBtn" class="btn btn-sm btn-outline-accent" data-i18n="contact.copyEmail">Copy</button>
+                <button type="button" id="copyEmailBtn" class="btn btn-sm btn-outline-accent" data-magnetic data-i18n="contact.copyEmail">Copy</button>
               </div>
             </div>
 
@@ -1159,7 +1414,7 @@
                 <textarea id="contactMessage" name="message" rows="4" required data-i18n-placeholder="contact.messagePlaceholder" placeholder="Share details about your team, tech stack, or interview timeline..."></textarea>
               </div>
 
-              <button type="submit" id="contactSubmitBtn" class="btn btn-primary magnetic-btn btn-full">
+              <button type="submit" id="contactSubmitBtn" class="btn btn-primary btn-full" data-magnetic>
                 <span data-i18n="contact.submitBtn">Send Message</span>
               </button>
             </form>
@@ -1203,6 +1458,36 @@
     </div>
   </footer>
 
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div class="cmdk-backdrop" id="cmdkModal" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+    <div class="cmdk-dialog glass-card">
+      <div class="cmdk-header">
+        <svg class="icon-sm cmdk-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="cmdkInput"
+          class="cmdk-input"
+          autocomplete="off"
+          spellcheck="false"
+          data-i18n-placeholder="cmdk.placeholder"
+          data-i18n-aria="cmdk.inputAria"
+          placeholder="Search sections, projects, or actions (e.g. Download CV, Arabic, Bader)..."
+          aria-label="Command palette search input"
+        >
+        <button type="button" id="cmdkCloseBtn" class="cmdk-esc-btn" aria-label="Close">Esc</button>
+      </div>
+      <div class="cmdk-list" id="cmdkList" role="listbox"></div>
+      <div class="cmdk-footer">
+        <span><kbd>↑↓</kbd> <span data-i18n="cmdk.hintNav">Navigate</span></span>
+        <span><kbd>↵</kbd> <span data-i18n="cmdk.hintRun">Execute</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="cmdk.hintClose">Close</span></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Built-In Resume Preview Modal -->
   <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" hidden>
     <div class="modal-dialog glass-card">
@@ -1235,6 +1520,8 @@
   <!-- Scripts -->
   <script src="js/translations.js" defer></script>
   <script src="js/terminal.js" defer></script>
+  <script src="js/cursor.js" defer></script>
+  <script src="js/command-palette.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
