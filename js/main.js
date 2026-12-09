@@ -1,11 +1,14 @@
 /**
- * Main Portfolio Controller (Upgraded)
+ * Main Portfolio Controller
  * Coordinates: Intro Preloader, View Transitions Theme Toggle, Bilingual I18N,
- * Hero Portrait 3D Tilt & Parallax, Amman Live Clock, Project 3D Tilt,
- * Animated SVG Architecture Flow, Numeric Count-Up, Live GitHub Pulse,
- * Custom Cursor System, Command Palette, Quick-Scan Mode, CV Modal & Contact.
+ * Hero Portrait Loading/Error State, Amman Live Clock, Project 3D Tilt,
+ * Animated SVG Architecture Flow, Accessible Architecture Details Modal,
+ * Request Live Demo Flow, Numeric Count-Up, Live GitHub Pulse,
+ * Custom Cursor System, Command Palette, Quick-Scan Mode, CV Modal & Contact Validation.
  */
-const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct API delivery
+const FORM_ENDPOINT = "{{FORM_ENDPOINT}}"; // Formspree or Web3Forms endpoint
+const GRADUATION_DATE = "{{GRADUATION_DATE}}"; // Falls back to "September 2025" / "سبتمبر 2025"
+const CERTIFICATE_URL = "{{CERTIFICATE_URL}}"; // Optional training certificate URL
 
 (function () {
   "use strict";
@@ -13,7 +16,7 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   const STORAGE_THEME = "zm_theme";
   const STORAGE_LANG = "zm_lang";
   const STORAGE_INTRO = "zm_intro_seen";
-  const STORAGE_PULSE = "zm_github_pulse_v1";
+  const STORAGE_PULSE = "zm_github_pulse_v2";
   const PULSE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
   let currentLang = "en";
@@ -21,11 +24,12 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   let typewriter = null;
   let terminal = null;
   let lastFocusedEl = null;
+  let activeArchProjectId = null;
+
   let pulseSnapshot = {
-    repos: 11,
-    stars: 0,
-    pushedAt: new Date().toISOString(),
-    source: "static"
+    repos: null,
+    pushedAt: null,
+    source: "fallback"
   };
 
   const isFinePointer = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
@@ -166,6 +170,12 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       if (typeof val === "string") el.textContent = val;
     });
 
+    // Apply optional {{GRADUATION_DATE}} override if configured
+    const gradEl = document.getElementById("graduationDateEl");
+    if (gradEl && GRADUATION_DATE && GRADUATION_DATE !== "{{GRADUATION_DATE}}") {
+      gradEl.textContent = GRADUATION_DATE;
+    }
+
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       const val = getNestedValue(dict, el.getAttribute("data-i18n-placeholder"));
       if (typeof val === "string") el.setAttribute("placeholder", val);
@@ -211,6 +221,14 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
 
     updateAmmanClock();
     renderPulseText();
+
+    // Re-render active architecture modal if open
+    if (activeArchProjectId) {
+      renderArchModalContent(activeArchProjectId);
+    }
+
+    // Re-translate visible inline contact errors if any are currently shown
+    refreshVisibleContactErrors();
 
     try {
       localStorage.setItem(STORAGE_LANG, currentLang);
@@ -259,73 +277,31 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   }
 
   /* ========================================================================
-     Hero Portrait: Grayscale-to-Color, 3D Tilt (8deg) & 0.15x Parallax
+     Hero Portrait: Skeleton Loading State & ZM Error Fallback
      ======================================================================== */
   function initHeroPortrait() {
+    const frame = document.getElementById("heroPortraitFrame");
     const img = document.getElementById("heroPortraitImg");
-    const stage = document.getElementById("portraitStage");
-    const glare = document.getElementById("portraitGlare");
+    if (!frame || !img) return;
 
-    if (img) {
-      if (reducedMotion) {
-        img.classList.add("is-colorized");
-      } else if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                img.classList.add("is-colorized");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.25 }
-        );
-        io.observe(img);
-      } else {
-        img.classList.add("is-colorized");
-      }
+    const markLoaded = () => {
+      frame.classList.remove("is-loading");
+      frame.classList.remove("has-error");
+    };
+
+    const markError = () => {
+      frame.classList.remove("is-loading");
+      frame.classList.add("has-error");
+    };
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) markLoaded();
+      else markError();
+      return;
     }
 
-    if (!stage || !isFinePointer || reducedMotion || window.innerWidth <= 920) return;
-
-    let cachedRect = null;
-    let tiltRaf = false;
-    let mx = 0;
-    let my = 0;
-
-    stage.addEventListener("pointerenter", () => {
-      cachedRect = stage.getBoundingClientRect();
-    });
-
-    stage.addEventListener(
-      "pointermove",
-      (e) => {
-        if (!cachedRect) cachedRect = stage.getBoundingClientRect();
-        mx = (e.clientX - cachedRect.left) / cachedRect.width;
-        my = (e.clientY - cachedRect.top) / cachedRect.height;
-
-        if (!tiltRaf) {
-          tiltRaf = true;
-          requestAnimationFrame(() => {
-            tiltRaf = false;
-            const rotY = (mx - 0.5) * 16; // max ±8deg
-            const rotX = (0.5 - my) * 16;
-            stage.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-            if (glare) {
-              glare.style.setProperty("--glare-x", `${(mx * 100).toFixed(1)}%`);
-              glare.style.setProperty("--glare-y", `${(my * 100).toFixed(1)}%`);
-            }
-          });
-        }
-      },
-      { passive: true }
-    );
-
-    stage.addEventListener("pointerleave", () => {
-      cachedRect = null;
-      stage.style.transform = "";
-    });
+    img.addEventListener("load", markLoaded, { once: true });
+    img.addEventListener("error", markError, { once: true });
   }
 
   /* ========================================================================
@@ -343,7 +319,7 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       showToast(active ? dict.quickScan.activatedToast : dict.quickScan.deactivatedToast);
     }
     if (active) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     }
     if (window.CustomCursorSystem) {
       setTimeout(() => window.CustomCursorSystem.refreshMagnetics(), 100);
@@ -398,7 +374,6 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       { passive: true }
     );
 
-    // 3D tilt (max 6deg) on .tilt-card using cached rect on pointerenter
     document.querySelectorAll(".tilt-card").forEach((card) => {
       let rect = null;
       let tiltPending = false;
@@ -420,7 +395,7 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
             tiltPending = true;
             requestAnimationFrame(() => {
               tiltPending = false;
-              const rotY = (cx - 0.5) * 12; // max ±6deg
+              const rotY = (cx - 0.5) * 12;
               const rotX = (0.5 - cy) * 12;
               card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
             });
@@ -437,11 +412,9 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   }
 
   /* ========================================================================
-     Scroll Progress, Portrait Parallax (0.15x), Active Nav & Reveals
+     Scroll Progress, Active Nav Spy & Reveals
      ======================================================================== */
   function initScrollAndReveal() {
-    const parallaxEl = document.getElementById("heroPortraitParallax");
-    const allowParallax = Boolean(parallaxEl && isFinePointer && !reducedMotion && window.innerWidth > 920);
     let scrollRaf = false;
 
     const updateOnScroll = () => {
@@ -449,11 +422,6 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
       document.documentElement.style.setProperty("--scroll-progress", ratio.toFixed(4));
-
-      if (allowParallax) {
-        const offset = Math.min(90, window.scrollY * 0.15);
-        parallaxEl.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
-      }
     };
 
     window.addEventListener(
@@ -504,15 +472,20 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   }
 
   /* ========================================================================
-     Numeric Count-Up Observer
+     About Stat Counters (data-target, skips on reduced motion, never 0)
      ======================================================================== */
   function animateCount(el) {
-    const target = parseFloat(el.getAttribute("data-count-to") || "0");
+    const rawTarget = el.getAttribute("data-target");
+    if (!rawTarget) return;
+    const target = parseFloat(rawTarget);
+    if (Number.isNaN(target) || target <= 0) return;
+
     const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
     const suffix = el.getAttribute("data-suffix") || "";
+    const finalLabel = target.toFixed(decimals) + suffix;
 
     if (reducedMotion) {
-      el.textContent = target.toFixed(decimals) + suffix;
+      el.textContent = finalLabel;
       return;
     }
 
@@ -523,22 +496,19 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       const val = target * eased;
-      el.textContent = val.toFixed(decimals) + suffix;
       if (t < 1) {
+        el.textContent = val.toFixed(decimals) + suffix;
         requestAnimationFrame(step);
       } else {
-        el.textContent = target.toFixed(decimals) + suffix;
+        el.textContent = finalLabel;
       }
     };
     requestAnimationFrame(step);
   }
 
   function initCountUps() {
-    const els = document.querySelectorAll("[data-count-to]");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => animateCount(el));
-      return;
-    }
+    const els = document.querySelectorAll("[data-target]");
+    if (els.length === 0 || reducedMotion || !("IntersectionObserver" in window)) return;
 
     const io = new IntersectionObserver(
       (entries, obs) => {
@@ -555,7 +525,7 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   }
 
   /* ========================================================================
-     Project Filtering & Animated SVG Architecture Flow Drawers
+     Project Filtering, Animated Flows, Architecture Modal & Request Demo
      ======================================================================== */
   function initProjects() {
     const filterBtns = document.querySelectorAll(".filter-tab");
@@ -630,40 +600,210 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
     });
   }
 
+  /* Accessible Architecture Details Modal (Focus Trap + Esc + Backdrop + Bilingual) */
+  function renderArchModalContent(projectId) {
+    const store = window.PROJECT_ARCHITECTURE_DETAILS || {};
+    const entry = store[projectId];
+    if (!entry) return;
+    const data = entry[currentLang] || entry.en;
+
+    const titleEl = document.getElementById("archModalTitle");
+    const subEl = document.getElementById("archModalSubtitle");
+    const flowEl = document.getElementById("archModalFlow");
+    const schemaEl = document.getElementById("archModalSchema");
+    const challengesEl = document.getElementById("archModalChallenges");
+    const repoLink = document.getElementById("archModalRepoLink");
+
+    if (titleEl) titleEl.textContent = data.title;
+    if (subEl) subEl.textContent = data.subtitle;
+    if (schemaEl) schemaEl.textContent = data.schema;
+    if (repoLink) repoLink.setAttribute("href", entry.repoUrl);
+
+    if (flowEl) {
+      flowEl.innerHTML = "";
+      data.flow.forEach((step, idx) => {
+        const node = document.createElement("span");
+        node.className = "arch-node" + (idx === data.flow.length - 1 ? " arch-node-db" : "");
+        node.textContent = step;
+        flowEl.appendChild(node);
+
+        if (idx < data.flow.length - 1) {
+          const arrow = document.createElement("span");
+          arrow.className = "arch-arrow";
+          arrow.setAttribute("aria-hidden", "true");
+          arrow.textContent = "➔";
+          flowEl.appendChild(arrow);
+        }
+      });
+    }
+
+    if (challengesEl) {
+      challengesEl.innerHTML = "";
+      data.challenges.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        challengesEl.appendChild(li);
+      });
+    }
+  }
+
+  function initArchModal() {
+    const modal = document.getElementById("archModal");
+    const closeBtn = document.getElementById("closeArchModalBtn");
+    if (!modal) return;
+
+    const getFocusables = () =>
+      Array.from(modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+
+    const openModal = (projectId, trigger) => {
+      activeArchProjectId = projectId;
+      lastFocusedEl = trigger || document.activeElement;
+      renderArchModalContent(projectId);
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (closeBtn) closeBtn.focus();
+    };
+
+    const closeModal = () => {
+      if (modal.hidden) return;
+      activeArchProjectId = null;
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    };
+
+    document.querySelectorAll("[data-arch-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-arch-modal");
+        if (id) openModal(id, btn);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    modal.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getFocusables();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* Request Live Demo -> Smooth Scroll + Subject Prefill + Message Focus */
+  function initDemoRequests() {
+    document.querySelectorAll("[data-demo-project]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-demo-project");
+        const i18n = window.PORTFOLIO_I18N || {};
+        const dict = i18n[currentLang] || i18n.en;
+        const projItem = dict.projects && dict.projects.items && dict.projects.items[key];
+        const projTitle = (projItem && projItem.title) || key;
+        const prefix = (dict.projects && dict.projects.demoSubjectPrefix) || "Live demo request: ";
+
+        if (document.body.classList.contains("quick-scan-mode")) {
+          setQuickScan(false);
+        }
+
+        const form = document.getElementById("contactForm");
+        const successBox = document.getElementById("contactSuccess");
+        if (form && successBox) {
+          successBox.hidden = true;
+          form.hidden = false;
+        }
+
+        const subjectEl = document.getElementById("contactSubject");
+        const messageEl = document.getElementById("contactMessage");
+        const contactSec = document.getElementById("contact");
+
+        if (subjectEl) {
+          subjectEl.value = `${prefix}${projTitle}`;
+          clearFieldError(subjectEl, "contactSubjectError");
+        }
+
+        if (contactSec) {
+          contactSec.scrollIntoView({
+            behavior: reducedMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        }
+
+        if (messageEl) {
+          setTimeout(() => {
+            messageEl.focus({ preventScroll: true });
+          }, reducedMotion ? 10 : 420);
+        }
+      });
+    });
+  }
+
   /* ========================================================================
-     Live Engineering Pulse (GitHub API + 1h Cache + Static Fallback)
+     Live Engineering Pulse (GitHub API + 1h Cache + Zero-Free Fallback)
      ======================================================================== */
+  function formatRelativePush(isoDate, pulseDict) {
+    const diffMs = Math.max(0, Date.now() - new Date(isoDate).getTime());
+    const hours = Math.floor(diffMs / (1000 * 60 * 60));
+    const days = Math.floor(hours / 24);
+
+    if (hours < 1) return pulseDict.pushedJustNow;
+    if (hours === 1) return pulseDict.pushedOneHourAgo;
+    if (days < 1) return pulseDict.pushedHoursAgo.replace("{n}", String(hours));
+    if (days === 1) return pulseDict.pushedYesterday;
+    return pulseDict.pushedDaysAgo.replace("{n}", String(days));
+  }
+
+  function renderPulseFallbackLink(el, href, label) {
+    if (!el) return;
+    el.innerHTML = "";
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.className = "pulse-fallback-link";
+    a.textContent = label;
+    el.appendChild(a);
+  }
+
   function renderPulseText() {
     const reposEl = document.getElementById("pulseReposVal");
-    const starsEl = document.getElementById("pulseStarsVal");
     const pushEl = document.getElementById("pulseLastPushVal");
     const srcEl = document.getElementById("pulseSourceLabel");
     const dict = (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[currentLang] && window.PORTFOLIO_I18N[currentLang].pulse) || null;
     if (!dict) return;
 
+    if (pulseSnapshot.source === "fallback" || pulseSnapshot.repos === null) {
+      renderPulseFallbackLink(reposEl, "https://github.com/Zaidmaqel?tab=repositories", dict.visitGithub);
+      renderPulseFallbackLink(pushEl, "https://github.com/Zaidmaqel", dict.visitGithub);
+      if (srcEl) srcEl.textContent = dict.sourceFallback;
+      return;
+    }
+
     if (reposEl) {
-      reposEl.setAttribute("data-count-to", String(pulseSnapshot.repos));
       reposEl.textContent = String(pulseSnapshot.repos);
     }
-    if (starsEl) {
-      starsEl.setAttribute("data-count-to", String(pulseSnapshot.stars));
-      starsEl.textContent = String(pulseSnapshot.stars);
-    }
     if (pushEl && pulseSnapshot.pushedAt) {
-      const diffMs = Math.max(0, Date.now() - new Date(pulseSnapshot.pushedAt).getTime());
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      if (days <= 0) {
-        pushEl.textContent = dict.pushedToday;
-      } else if (days === 1) {
-        pushEl.textContent = dict.pushedYesterday;
-      } else {
-        pushEl.textContent = dict.pushedDaysAgo.replace("{n}", String(days));
-      }
+      pushEl.textContent = formatRelativePush(pulseSnapshot.pushedAt, dict);
     }
     if (srcEl) {
-      if (pulseSnapshot.source === "live") srcEl.textContent = dict.sourceLive;
-      else if (pulseSnapshot.source === "cached") srcEl.textContent = dict.sourceCached;
-      else srcEl.textContent = dict.sourceStatic;
+      srcEl.textContent = pulseSnapshot.source === "live" ? dict.sourceLive : dict.sourceCached;
     }
   }
 
@@ -672,10 +812,9 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       const raw = localStorage.getItem(STORAGE_PULSE);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.ts && Date.now() - parsed.ts < PULSE_TTL_MS) {
+        if (parsed && parsed.ts && Date.now() - parsed.ts < PULSE_TTL_MS && typeof parsed.repos === "number") {
           pulseSnapshot = {
             repos: parsed.repos,
-            stars: parsed.stars,
             pushedAt: parsed.pushedAt,
             source: "cached"
           };
@@ -695,17 +834,18 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
       const user = await userRes.json();
       const repos = await reposRes.json();
 
-      const totalStars = Array.isArray(repos)
-        ? repos.reduce((sum, r) => sum + (Number(r.stargazers_count) || 0), 0)
-        : 0;
+      const repoCount = typeof user.public_repos === "number"
+        ? user.public_repos
+        : Array.isArray(repos) ? repos.length : null;
       const latestPush =
         Array.isArray(repos) && repos.length > 0 && repos[0].pushed_at
           ? repos[0].pushed_at
-          : new Date().toISOString();
+          : null;
+
+      if (repoCount === null || !latestPush) throw new Error("Incomplete GitHub payload");
 
       pulseSnapshot = {
-        repos: Number(user.public_repos) || (Array.isArray(repos) ? repos.length : 11),
-        stars: totalStars,
+        repos: repoCount,
         pushedAt: latestPush,
         source: "live"
       };
@@ -716,13 +856,12 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
           JSON.stringify({
             ts: Date.now(),
             repos: pulseSnapshot.repos,
-            stars: pulseSnapshot.stars,
             pushedAt: pulseSnapshot.pushedAt
           })
         );
       } catch (_) {}
     } catch (_) {
-      pulseSnapshot.source = "static";
+      pulseSnapshot = { repos: null, pushedAt: null, source: "fallback" };
     }
 
     renderPulseText();
@@ -798,7 +937,7 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
   }
 
   /* ========================================================================
-     Copy Email & Contact Form
+     Copy Email & Accessible Contact Form Validation + Formspree/Mailto
      ======================================================================== */
   async function copyEmailToClipboard() {
     const email = "zaidmagil1@gmail.com";
@@ -822,73 +961,190 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
     }
   }
 
+  function setFieldError(inputEl, errorId, message) {
+    const errEl = document.getElementById(errorId);
+    if (inputEl) inputEl.setAttribute("aria-invalid", "true");
+    if (errEl) errEl.textContent = message;
+  }
+
+  function clearFieldError(inputEl, errorId) {
+    const errEl = document.getElementById(errorId);
+    if (inputEl) inputEl.setAttribute("aria-invalid", "false");
+    if (errEl) errEl.textContent = "";
+  }
+
+  function validateField(fieldKey) {
+    const dict = (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[currentLang] && window.PORTFOLIO_I18N[currentLang].contact) || {};
+    const errs = dict.errors || {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (fieldKey === "name") {
+      const el = document.getElementById("contactName");
+      const val = (el && el.value.trim()) || "";
+      if (val.length < 2) {
+        setFieldError(el, "contactNameError", errs.name || "Name required (min 2 chars).");
+        return false;
+      }
+      clearFieldError(el, "contactNameError");
+      return true;
+    }
+
+    if (fieldKey === "email") {
+      const el = document.getElementById("contactEmail");
+      const val = (el && el.value.trim()) || "";
+      if (!emailRegex.test(val)) {
+        setFieldError(el, "contactEmailError", errs.email || "Valid email required.");
+        return false;
+      }
+      clearFieldError(el, "contactEmailError");
+      return true;
+    }
+
+    if (fieldKey === "subject") {
+      const el = document.getElementById("contactSubject");
+      const val = (el && el.value.trim()) || "";
+      if (val.length < 1) {
+        setFieldError(el, "contactSubjectError", errs.subject || "Subject required.");
+        return false;
+      }
+      clearFieldError(el, "contactSubjectError");
+      return true;
+    }
+
+    if (fieldKey === "message") {
+      const el = document.getElementById("contactMessage");
+      const val = (el && el.value.trim()) || "";
+      if (val.length < 10) {
+        setFieldError(el, "contactMessageError", errs.message || "Message required (min 10 chars).");
+        return false;
+      }
+      clearFieldError(el, "contactMessageError");
+      return true;
+    }
+    return true;
+  }
+
+  function refreshVisibleContactErrors() {
+    const map = [
+      ["name", "contactName"],
+      ["email", "contactEmail"],
+      ["subject", "contactSubject"],
+      ["message", "contactMessage"]
+    ];
+    map.forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el && el.getAttribute("aria-invalid") === "true") {
+        validateField(key);
+      }
+    });
+  }
+
   function initContact() {
     const copyBtn = document.getElementById("copyEmailBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", copyEmailToClipboard);
-    }
+    if (copyBtn) copyBtn.addEventListener("click", copyEmailToClipboard);
 
     const form = document.getElementById("contactForm");
     const successBox = document.getElementById("contactSuccess");
+    const stateIcon = document.getElementById("contactStateIcon");
+    const stateTitle = document.getElementById("contactStateTitle");
+    const stateBody = document.getElementById("contactStateBody");
     const submitBtn = document.getElementById("contactSubmitBtn");
     const fallbackMailto = document.getElementById("fallbackMailtoLink");
     const resetBtn = document.getElementById("resetContactFormBtn");
 
     if (!form || !successBox) return;
 
+    const fieldPairs = [
+      ["name", "contactName", "contactNameError"],
+      ["email", "contactEmail", "contactEmailError"],
+      ["subject", "contactSubject", "contactSubjectError"],
+      ["message", "contactMessage", "contactMessageError"]
+    ];
+
+    fieldPairs.forEach(([key, inputId, errorId]) => {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.addEventListener("blur", () => validateField(key));
+      el.addEventListener("input", () => {
+        if (el.getAttribute("aria-invalid") === "true") {
+          validateField(key);
+        }
+      });
+    });
+
+    const showResultState = (isError, mailtoHref, customBody) => {
+      const dict = (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[currentLang] && window.PORTFOLIO_I18N[currentLang].contact) || {};
+      if (fallbackMailto) fallbackMailto.setAttribute("href", mailtoHref);
+      if (stateIcon) {
+        stateIcon.textContent = isError ? "!" : "✓";
+        stateIcon.classList.toggle("is-error", isError);
+      }
+      if (stateTitle) stateTitle.textContent = isError ? dict.errorTitle : dict.successTitle;
+      if (stateBody) stateBody.textContent = customBody || (isError ? dict.errorBody : dict.successBody);
+      form.hidden = true;
+      successBox.hidden = false;
+    };
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = (document.getElementById("contactName")?.value || "").trim();
-      const email = (document.getElementById("contactEmail")?.value || "").trim();
-      const subject = (document.getElementById("contactSubject")?.value || "").trim();
-      const message = (document.getElementById("contactMessage")?.value || "").trim();
 
-      if (!name || !email || !subject || !message) return;
+      const validResults = fieldPairs.map(([key]) => validateField(key));
+      if (validResults.includes(false)) {
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const subject = document.getElementById("contactSubject").value.trim();
+      const message = document.getElementById("contactMessage").value.trim();
 
       const mailtoHref =
         `mailto:zaidmagil1@gmail.com?subject=${encodeURIComponent(subject)}` +
         `&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
 
-      if (fallbackMailto) fallbackMailto.setAttribute("href", mailtoHref);
-
-      const dict = (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[currentLang]) || {};
+      const dict = (window.PORTFOLIO_I18N && window.PORTFOLIO_I18N[currentLang] && window.PORTFOLIO_I18N[currentLang].contact) || {};
       const btnSpan = submitBtn ? submitBtn.querySelector("span") : null;
       const originalBtnText = btnSpan ? btnSpan.textContent : "";
 
-      if (WEB3FORMS_ACCESS_KEY) {
+      const hasEndpoint = Boolean(FORM_ENDPOINT && FORM_ENDPOINT.trim() && FORM_ENDPOINT !== "{{FORM_ENDPOINT}}");
+
+      if (hasEndpoint) {
         if (submitBtn) submitBtn.disabled = true;
-        if (btnSpan && dict.contact) btnSpan.textContent = dict.contact.sendingBtn;
+        if (btnSpan && dict.sendingBtn) btnSpan.textContent = dict.sendingBtn;
 
         try {
-          const resp = await fetch("https://api.web3forms.com/submit", {
+          form.setAttribute("action", FORM_ENDPOINT);
+          const resp = await fetch(FORM_ENDPOINT, {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              name,
-              email,
-              subject,
-              message
-            })
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({ name, email, subject, message })
           });
-          if (!resp.ok) throw new Error("Network error");
+          if (!resp.ok) throw new Error("Form endpoint error");
+          showResultState(false, mailtoHref, dict.successBody);
         } catch (_) {
           window.location.href = mailtoHref;
+          showResultState(true, mailtoHref, dict.errorBody);
         } finally {
           if (submitBtn) submitBtn.disabled = false;
           if (btnSpan) btnSpan.textContent = originalBtnText;
         }
       } else {
         window.location.href = mailtoHref;
+        showResultState(false, mailtoHref, dict.mailtoSuccessBody);
       }
-
-      form.hidden = true;
-      successBox.hidden = false;
     });
 
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
         form.reset();
+        fieldPairs.forEach(([, inputId, errorId]) => {
+          clearFieldError(document.getElementById(inputId), errorId);
+        });
         successBox.hidden = true;
         form.hidden = false;
       });
@@ -916,6 +1172,8 @@ const WEB3FORMS_ACCESS_KEY = ""; // Add your Web3Forms key here to enable direct
     initScrollAndReveal();
     initCountUps();
     initProjects();
+    initArchModal();
+    initDemoRequests();
     initMobileDrawer();
     initCvModal();
     initContact();

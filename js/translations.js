@@ -33,7 +33,7 @@ window.PORTFOLIO_I18N = {
     },
     quickScan: {
       badge: "15-Second Executive View",
-      text: "Showing Zaid's core engineering pitch, top 3 flagship systems, primary .NET stack, and instant CV/Contact actions.",
+      text: "Showing Zaid's core engineering pitch, flagship systems, primary .NET stack, and instant CV/Contact actions.",
       exit: "Exit Quick-Scan",
       viewCv: "View CV",
       downloadCv: "Download PDF",
@@ -54,11 +54,10 @@ window.PORTFOLIO_I18N = {
       bio: "Results-driven Full-Stack & Backend Software Engineer with a B.Sc. in Computer Information Systems, specializing in architecting robust enterprise web applications and APIs using C#, ASP.NET Core 8, and Entity Framework Core, paired with secondary expertise in Python NLP and automation pipelines.",
       availabilityBadge: "Available Now",
       ammanLabel: "Amman Local Time",
-      responseSla: "Jordan & Gulf Remote / Onsite",
+      responseSla: "Jordan & Gulf Remote / Relocation",
       portraitAlt: "Portrait of Zaid Hasan Muaiql, Full-Stack .NET & Backend Software Engineer",
       portraitBadgeRole: "Full-Stack .NET Engineer",
       portraitBadgeCity: "Amman, Jordan",
-      portraitBadgeCert: "90-Hr ASP.NET Core 8 Program",
       ctaProjects: "Explore Projects",
       ctaViewCv: "View CV",
       ctaDownloadCv: "Download PDF",
@@ -77,7 +76,8 @@ window.PORTFOLIO_I18N = {
       p1: "I am a Full-Stack & Backend Software Engineer focused on building maintainable, high-integrity enterprise web platforms. My core engineering stack centers on ASP.NET Core 8 MVC, Web API, C#, and relational database design in Microsoft SQL Server using EF Core Code-First Migrations and DDL/DML scripting.",
       p2: "Every system I deliver applies clean architectural boundaries—Repository Pattern, Dependency Injection, role-based access control, and RESTful API contracts—guided by Clean Code and OOP principles. Beyond the .NET ecosystem, I engineer Python NLP pipelines, computer-vision agents, and RPA workflows.",
       eduBadge: "B.Sc. Computer Information Systems",
-      eduUni: "Tafila Technical University — Graduated August 2025",
+      eduUniPrefix: "Tafila Technical University — Graduated ",
+      eduDateDefault: "September 2025",
       eduGpa: "GPA: 3.0 / 4.0",
       stat1Label: "Core Backend",
       stat1Val: "ASP.NET Core 8 / C#",
@@ -85,9 +85,9 @@ window.PORTFOLIO_I18N = {
       stat2Val: "EF Core & SQL Server",
       stat3Label: "Automation & AI",
       stat3Val: "Python NLP / RPA",
-      kpiProjectsLabel: "Shipped Systems",
-      kpiTrainingLabel: "ASP.NET 8 Training Hrs",
-      kpiGpaLabel: "B.Sc. CIS GPA"
+      kpiProjectsLabel: "Featured Projects",
+      kpiTrainingLabel: "Training Hours (ASP.NET Core 8)",
+      kpiGpaLabel: "GPA (B.Sc. CIS)"
     },
     terminal: {
       host: "zaid@dotnet-engine:~",
@@ -119,10 +119,10 @@ window.PORTFOLIO_I18N = {
       items: [
         {
           date: "Jan 2026 – Oct 2026",
-          badge: "90 Hours Intensive",
-          role: "ASP.NET Core 8 MVC Full-Stack Web Development",
-          org: "Step by Step Training & Consulting",
-          desc: "Completed an intensive 90-hour practical engineering program building end-to-end web applications with C#, ASP.NET Core 8 MVC & Web API, Entity Framework Core, SQL Server (DDL/DML), HTML5, CSS3, JavaScript, and jQuery in Visual Studio."
+          badge: "90 Hours • Part-Time",
+          role: "ASP.NET Core 8 MVC Full-Stack Development",
+          org: "Step by Step Training & Consulting (Part-Time)",
+          desc: "Completed a practical 90-hour part-time engineering program building end-to-end web applications with C#, ASP.NET Core 8 MVC & Web API, Entity Framework Core, SQL Server (DDL/DML), HTML5, CSS3, JavaScript, and jQuery in Visual Studio."
         },
         {
           date: "Nov 2025 – Jan 2026",
@@ -170,31 +170,35 @@ window.PORTFOLIO_I18N = {
     skills: {
       kicker: "03 // TECHNICAL MATRIX",
       title: "Technical Capabilities",
-      subtitle: "Production-tested languages, frameworks, architectural patterns, and automation tooling.",
-      cat1Title: "Languages & Core",
-      cat2Title: "Frameworks & Libraries",
-      cat3Title: "Architecture & Databases",
-      cat4Title: "AI, Automation & Tools",
-      items: {
-        pythonAi: "Python (Secondary / AI)"
-      }
+      subtitle: "Centered on .NET 8 backend engineering and SQL Server architecture, complemented by Python AI & RPA tooling.",
+      cat1Title: ".NET & Backend Core",
+      cat2Title: "Architecture & SQL Databases",
+      cat3Title: "Frontend & Engineering Tools",
+      cat4Title: "Additional Skills"
     },
     projects: {
       kicker: "04 // SHIPPED SYSTEMS",
       title: "Featured Engineering Projects",
-      subtitle: "Inspect the system architecture and live data pipelines behind every flagship build.",
+      subtitle: "Inspect source repositories, database schemas, and interactive data pipelines across core systems.",
       filterAll: "All Systems (6)",
       filterDotnet: ".NET & Web Full-Stack",
       filterAi: "AI & Automation",
       flagshipBadge: "Flagship",
-      comingSoon: "Coming Soon",
-      comingSoonSub: "Interactive live preview in staging",
+      sampleDataBadge: "Sample data",
       highlightsLabel: "Architecture & Highlights",
       flowToggle: "Architecture Flow",
       flowTitle: "System Data Pipeline",
-      repoBtn: "GitHub Repo",
-      privateRepoBtn: "Private / On Request",
-      localRepoBtn: "Private / Local Repo",
+      repoBtn: "Inspect Source Code",
+      archDetailsBtn: "Architecture Details",
+      requestDemoBtn: "Request Live Demo",
+      demoSubjectPrefix: "Live demo request: ",
+      archModal: {
+        flowTitle: "System Flow",
+        schemaTitle: "Database & Storage Schema",
+        challengesTitle: "Key Technical Challenges Solved",
+        inspectRepo: "Inspect Source Code",
+        closeAria: "Close architecture details modal"
+      },
       items: {
         bader: {
           title: "Bader — Public Reporting System",
@@ -306,16 +310,20 @@ window.PORTFOLIO_I18N = {
       title: "Live Engineering Pulse",
       subtitle: "Real-time GitHub profile metrics synchronized via API (1-hour local cache with resilient fallback).",
       reposLabel: "Public Repositories",
-      starsLabel: "GitHub Stars",
+      archFocusLabel: "Architecture Focus",
+      archFocusValue: "Clean Architecture / DI / MVC",
       pushLabel: "Latest Commit Activity",
       stackLabel: "Active Stack Focus",
       stackValue: "C# / .NET 8 / Python",
-      pushedToday: "Last pushed today",
-      pushedYesterday: "Last pushed 1 day ago",
-      pushedDaysAgo: "Last pushed {n} days ago",
+      visitGithub: "Visit GitHub",
+      pushedJustNow: "Pushed recently",
+      pushedHoursAgo: "Pushed {n} hours ago",
+      pushedOneHourAgo: "Pushed 1 hour ago",
+      pushedYesterday: "Pushed 1 day ago",
+      pushedDaysAgo: "Pushed {n} days ago",
       sourceLive: "Live GitHub API • Cached 1h",
       sourceCached: "GitHub Cache • Synced <1h ago",
-      sourceStatic: "Verified Static Snapshot",
+      sourceFallback: "GitHub API Unavailable",
       profileCta: "View GitHub Profile"
     },
     contact: {
@@ -333,7 +341,7 @@ window.PORTFOLIO_I18N = {
       githubLabel: "GitHub",
       githubAction: "Inspect Repositories",
       locationLabel: "Base Location",
-      locationValue: "Amman, Jordan (Open to Relocation / Remote)",
+      locationValue: "Amman, Jordan (Open to relocation / remote in Jordan and the Gulf)",
       formTitle: "Send a Direct Message",
       nameLabel: "Full Name",
       namePlaceholder: "e.g. Tariq Al-Mansoor",
@@ -344,10 +352,21 @@ window.PORTFOLIO_I18N = {
       messageLabel: "Message",
       messagePlaceholder: "Share details about your team, tech stack, or interview timeline...",
       submitBtn: "Send Message",
-      sendingBtn: "Transmitting...",
-      successTitle: "Message Ready / Sent",
+      sendingBtn: "Sending...",
+      errors: {
+        name: "Please enter your name (at least 2 characters).",
+        email: "Please enter a valid email address.",
+        subject: "Please enter a subject or role title.",
+        message: "Please write a message (at least 10 characters)."
+      },
+      successTitle: "Message sent",
       successBody:
-        "Thank you for reaching out! Your message has been prepared. If your email client did not open automatically, use the direct link below or email zaidmagil1@gmail.com.",
+        "Thank you for reaching out! Your message has been received and I will respond shortly.",
+      mailtoSuccessBody:
+        "Your email client has been opened with your pre-filled message. You can also send directly to zaidmagil1@gmail.com using the button below.",
+      errorTitle: "Delivery Fallback Ready",
+      errorBody:
+        "Direct form submission could not reach the endpoint. Please use the pre-filled email link below to send directly to zaidmagil1@gmail.com.",
       openMailtoBtn: "Open in Email Client",
       resetFormBtn: "Send Another"
     },
@@ -382,9 +401,9 @@ window.PORTFOLIO_I18N = {
         openLinkedin: { title: "Open LinkedIn Profile", sub: "linkedin.com/in/zaid-muaiql" },
         secAbout: { title: "01. About & Developer Terminal", sub: "Profile, education & interactive console" },
         secExp: { title: "02. Experience, Training & Honors", sub: "90-Hr ASP.NET Core 8, RPA & hackathons" },
-        secSkills: { title: "03. Technical Capabilities", sub: "C#, .NET 8, EF Core, SQL Server & Python" },
-        secProjects: { title: "04. Featured Engineering Projects", sub: "Inspect system architecture flows" },
-        secPulse: { title: "04.5 Live Engineering Pulse", sub: "GitHub repositories, stars & recent commits" },
+        secSkills: { title: "03. Technical Capabilities", sub: "C#, .NET 8, EF Core, SQL Server & Additional Skills" },
+        secProjects: { title: "04. Featured Engineering Projects", sub: "Inspect system architecture & schemas" },
+        secPulse: { title: "04.5 Live Engineering Pulse", sub: "GitHub repositories, architecture focus & commits" },
         secContact: { title: "05. Contact & Handshake", sub: "Direct email, WhatsApp & message form" },
         projBader: { title: "Bader — Public Reporting System", sub: "ASP.NET Core MVC • SignalR • SQL Server" },
         projOxygen: { title: "Oxygen Consulting Corporate Platform", sub: "ASP.NET Core 8 • Three.js • GSAP" },
@@ -431,7 +450,7 @@ window.PORTFOLIO_I18N = {
     },
     quickScan: {
       badge: "العرض التنفيذي السريع (15 ثانية)",
-      text: "يعرض الملخص الهندسي الأساسي، أبرز 3 مشاريع رائدة، التقنيات الرئيسية، وروابط السيرة الذاتية والتواصل المباشر.",
+      text: "يعرض الملخص الهندسي الأساسي، أبرز المشاريع الرائدة، التقنيات الرئيسية، وروابط السيرة الذاتية والتواصل المباشر.",
       exit: "إنهاء الفحص السريع",
       viewCv: "عرض السيرة الذاتية",
       downloadCv: "تحميل PDF",
@@ -456,7 +475,6 @@ window.PORTFOLIO_I18N = {
       portraitAlt: "صورة شخصية للمهندس زيد حسن معيقل، مطور Full-Stack .NET و Backend",
       portraitBadgeRole: "مهندس Full-Stack .NET",
       portraitBadgeCity: "عمّان، الأردن",
-      portraitBadgeCert: "برنامج 90 ساعة ASP.NET Core 8",
       ctaProjects: "استكشف المشاريع",
       ctaViewCv: "عرض السيرة الذاتية",
       ctaDownloadCv: "تحميل PDF",
@@ -475,7 +493,8 @@ window.PORTFOLIO_I18N = {
       p1: "أعمل كمهندس برمجيات Full-Stack ومطور أنظمة خلفية (Backend) مركزاً على بناء منصات ويب مؤسسية موثوقة وسريعة الاستجابة. ترتكز منظومتي الأساسية على ASP.NET Core 8 MVC و Web API ولغة C# وتصميم قواعد البيانات العلائقية في Microsoft SQL Server عبر EF Core Code-First Migrations وكتابة نصوص DDL/DML.",
       p2: "أطبق في كل مشروع فصلاً معمارياً واضحاً يعتمد على Repository Pattern و Dependency Injection والتحقق القائم على الأدوار (RBAC) وعقود RESTful APIs وفق مبادئ Clean Code و OOP. كما أمتلك خبرة متقدمة في تطوير أنظمة بايثون الذكية، الرؤية الحاسوبية، وأتمتة العمليات المؤسسية (RPA).",
       eduBadge: "بكالوريوس نظم المعلومات الحاسوبية (B.Sc. CIS)",
-      eduUni: "جامعة الطفيلة التقنية — تخرج أغسطس 2025",
+      eduUniPrefix: "جامعة الطفيلة التقنية — تخرج ",
+      eduDateDefault: "سبتمبر 2025",
       eduGpa: "المعدل التراكمي: 3.0 / 4.0",
       stat1Label: "الأنظمة الخلفية",
       stat1Val: "ASP.NET Core 8 / C#",
@@ -483,9 +502,9 @@ window.PORTFOLIO_I18N = {
       stat2Val: "EF Core & SQL Server",
       stat3Label: "الذكاء والأتمتة",
       stat3Val: "Python NLP / RPA",
-      kpiProjectsLabel: "أنظمة برمجية منجزة",
-      kpiTrainingLabel: "ساعة تدريب ASP.NET 8",
-      kpiGpaLabel: "معدل البكالوريوس"
+      kpiProjectsLabel: "مشاريع مميزة",
+      kpiTrainingLabel: "ساعة تدريب (ASP.NET Core 8)",
+      kpiGpaLabel: "المعدل التراكمي (B.Sc. CIS)"
     },
     terminal: {
       host: "zaid@dotnet-engine:~",
@@ -517,10 +536,10 @@ window.PORTFOLIO_I18N = {
       items: [
         {
           date: "يناير 2026 – أكتوبر 2026",
-          badge: "90 ساعة عملية",
+          badge: "90 ساعة • دوام جزئي",
           role: "تطوير الويب المتكامل ASP.NET Core 8 MVC",
-          org: "Step by Step Training & Consulting",
-          desc: "إتمام برنامج هندسي عملي مكثف لمدة 90 ساعة لبناء تطبيقات ويب متكاملة باستخدام C# و ASP.NET Core 8 MVC & Web API و Entity Framework Core و SQL Server (DDL/DML) مع HTML5 و CSS3 و JavaScript و jQuery داخل Visual Studio."
+          org: "Step by Step Training & Consulting (دوام جزئي)",
+          desc: "إتمام برنامج هندسي عملي (90 ساعة، دوام جزئي) لبناء تطبيقات ويب متكاملة باستخدام C# و ASP.NET Core 8 MVC & Web API و Entity Framework Core و SQL Server (DDL/DML) مع HTML5 و CSS3 و JavaScript و jQuery داخل Visual Studio."
         },
         {
           date: "نوفمبر 2025 – يناير 2026",
@@ -568,31 +587,35 @@ window.PORTFOLIO_I18N = {
     skills: {
       kicker: "03 // المصفوفة التقنية",
       title: "القدرات والمهارات الهندسية",
-      subtitle: "لغات برمجة، أطر عمل، أنماط معمارية، وأدوات أتمتة مجربة في بيئات إنتاجية.",
-      cat1Title: "اللغات والأساسيات",
-      cat2Title: "أطر العمل والمكتبات",
-      cat3Title: "المعمارية وقواعد البيانات",
-      cat4Title: "الذكاء الاصطناعي والأتمتة والأدوات",
-      items: {
-        pythonAi: "Python (ثانوي / ذكاء اصطناعي)"
-      }
+      subtitle: "مرتكزة على منظومة .NET 8 والأنظمة الخلفية وقواعد بيانات SQL Server، مدعومة بمهارات بايثون والذكاء الاصطناعي.",
+      cat1Title: "منظومة .NET والأنظمة الخلفية",
+      cat2Title: "المعمارية وقواعد البيانات",
+      cat3Title: "الواجهات وأدوات الهندسة",
+      cat4Title: "مهارات إضافية"
     },
     projects: {
       kicker: "04 // الأنظمة المنجزة",
       title: "أبرز المشاريع الهندسية",
-      subtitle: "استعرض البنية المعمارية وتدفق البيانات الفعلي لكل نظام من البداية إلى قاعدة البيانات.",
+      subtitle: "استعرض الكود المصدري، مخطط قاعدة البيانات، ومسار تدفق البيانات لكل نظام.",
       filterAll: "جميع الأنظمة (6)",
       filterDotnet: "أنظمة .NET والويب",
       filterAi: "الذكاء الاصطناعي والأتمتة",
       flagshipBadge: "مشروع رائد",
-      comingSoon: "قريباً",
-      comingSoonSub: "المعاينة الحية قيد التجهيز",
+      sampleDataBadge: "بيانات تجريبية",
       highlightsLabel: "أبرز المزايا المعمارية",
       flowToggle: "تدفق البنية المعمارية",
       flowTitle: "مسار تدفق البيانات في النظام",
-      repoBtn: "مستودع GitHub",
-      privateRepoBtn: "مستودع خاص / عند الطلب",
-      localRepoBtn: "مستودع خاص / محلي",
+      repoBtn: "فحص الكود المصدري",
+      archDetailsBtn: "تفاصيل المعمارية",
+      requestDemoBtn: "طلب عرض تجريبي",
+      demoSubjectPrefix: "طلب عرض تجريبي مباشر: ",
+      archModal: {
+        flowTitle: "مسار تدفق النظام",
+        schemaTitle: "مخطط قاعدة البيانات والتخزين",
+        challengesTitle: "أبرز التحديات الهندسية المحلولة",
+        inspectRepo: "فحص الكود المصدري",
+        closeAria: "إغلاق نافذة تفاصيل المعمارية"
+      },
       items: {
         bader: {
           title: "بادر — نظام البلاغات المجتمعية",
@@ -702,18 +725,22 @@ window.PORTFOLIO_I18N = {
     pulse: {
       kicker: "04.5 // نبض الهندسة المباشر",
       title: "المؤشرات الحية على GitHub",
-      subtitle: "بيانات محدثة مباشرة من واجهة GitHub API مع تخزين مؤقت لمدة ساعة ونسخة احتياطية موثقة.",
+      subtitle: "بيانات محدثة مباشرة من واجهة GitHub API مع تخزين مؤقت لمدة ساعة وبديل آمن عند التعذر.",
       reposLabel: "المستودعات العامة",
-      starsLabel: "النجوم على GitHub",
+      archFocusLabel: "التركيز المعماري",
+      archFocusValue: "Clean Architecture / DI / MVC",
       pushLabel: "آخر نشاط برمجي",
       stackLabel: "التركيز الأساسي",
       stackValue: "C# / .NET 8 / Python",
-      pushedToday: "آخر تحديث برمجي اليوم",
+      visitGithub: "زيارة GitHub",
+      pushedJustNow: "آخر تحديث برمجي مؤخراً",
+      pushedHoursAgo: "آخر تحديث منذ {n} ساعات",
+      pushedOneHourAgo: "آخر تحديث منذ ساعة واحدة",
       pushedYesterday: "آخر تحديث منذ يوم واحد",
       pushedDaysAgo: "آخر تحديث منذ {n} أيام",
       sourceLive: "مباشر من GitHub API • تحديث كل ساعة",
       sourceCached: "من الذاكرة المؤقتة • متزامن حديثاً",
-      sourceStatic: "بيانات مرجعية موثقة",
+      sourceFallback: "تعذر الاتصال بـ GitHub API",
       profileCta: "زيارة حساب GitHub"
     },
     contact: {
@@ -731,7 +758,7 @@ window.PORTFOLIO_I18N = {
       githubLabel: "جيت هب",
       githubAction: "استعراض المستودعات",
       locationLabel: "الموقع",
-      locationValue: "عمّان، الأردن (متاح للانتقال أو العمل عن بُعد)",
+      locationValue: "عمّان، الأردن (متاح للانتقال أو العمل عن بُعد في الأردن والخليج)",
       formTitle: "أرسل رسالة مباشرة",
       nameLabel: "الاسم الكامل",
       namePlaceholder: "مثال: طارق المنصور",
@@ -743,9 +770,20 @@ window.PORTFOLIO_I18N = {
       messagePlaceholder: "شاركني تفاصيل الفريق، التقنيات المستخدمة، أو موعد المقابلة...",
       submitBtn: "إرسال الرسالة",
       sendingBtn: "جاري الإرسال...",
-      successTitle: "تم تجهيز / إرسال الرسالة",
+      errors: {
+        name: "يرجى إدخال الاسم الكامل (حرفان على الأقل).",
+        email: "يرجى إدخال بريد إلكتروني صحيح.",
+        subject: "يرجى كتابة الموضوع أو المسمى الوظيفي.",
+        message: "يرجى كتابة رسالة لا تقل عن 10 أحرف."
+      },
+      successTitle: "تم إرسال الرسالة",
       successBody:
-        "شكراً لتواصلك! تم تجهيز رسالتك بنجاح. إذا لم يفتح تطبيق البريد تلقائياً يمكنك استخدام الرابط أدناه أو المراسلة على zaidmagil1@gmail.com.",
+        "شكراً لتواصلك! تم استلام رسالتك بنجاح وسأرد عليك في أقرب وقت.",
+      mailtoSuccessBody:
+        "تم فتح تطبيق البريد الإلكتروني بالرسالة الجاهزة. يمكنك أيضاً المراسلة مباشرة على zaidmagil1@gmail.com عبر الزر أدناه.",
+      errorTitle: "تعذر الإرسال التلقائي",
+      errorBody:
+        "تعذر إرسال النموذج عبر الخادم. يمكنك إرسال رسالتك فوراً عبر تطبيق البريد إلى zaidmagil1@gmail.com من الزر أدناه.",
       openMailtoBtn: "فتح في تطبيق البريد",
       resetFormBtn: "إرسال رسالة أخرى"
     },
@@ -780,9 +818,9 @@ window.PORTFOLIO_I18N = {
         openLinkedin: { title: "فتح حساب LinkedIn", sub: "linkedin.com/in/zaid-muaiql" },
         secAbout: { title: "01. نبذة عني ووحدة التحكم", sub: "الملف الهندسي والطرفية التفاعلية" },
         secExp: { title: "02. الخبرات والتكريمات", sub: "برنامج ASP.NET Core 8 والأتمتة والهاكاثونات" },
-        secSkills: { title: "03. المهارات الهندسية", sub: "C# و .NET 8 و EF Core و SQL Server وبايثون" },
-        secProjects: { title: "04. أبرز المشاريع الهندسية", sub: "استعراض المعمارية وتدفق البيانات" },
-        secPulse: { title: "04.5 المؤشرات الحية على GitHub", sub: "المستودعات، النجوم وآخر التحديثات" },
+        secSkills: { title: "03. المهارات الهندسية", sub: "C# و .NET 8 و EF Core و SQL Server ومهارات إضافية" },
+        secProjects: { title: "04. أبرز المشاريع الهندسية", sub: "استعراض الكود المصدري والمخططات المعمارية" },
+        secPulse: { title: "04.5 المؤشرات الحية على GitHub", sub: "المستودعات، التركيز المعماري وآخر التحديثات" },
         secContact: { title: "05. التواصل المباشر", sub: "البريد، واتساب ونموذج المراسلة" },
         projBader: { title: "بادر — نظام البلاغات المجتمعية", sub: "ASP.NET Core MVC • SignalR • SQL Server" },
         projOxygen: { title: "منصة Oxygen Consulting المؤسسية", sub: "ASP.NET Core 8 • Three.js • GSAP" },

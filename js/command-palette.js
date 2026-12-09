@@ -177,7 +177,7 @@
         icon: "04.5",
         title: it.secPulse.title,
         sub: it.secPulse.sub,
-        keywords: "pulse github telemetry stars repos نبض احصائيات",
+        keywords: "pulse github telemetry repos commits نبض احصائيات",
         run: () => jumpToSection("pulse")
       },
       {
